@@ -1,6 +1,6 @@
 # VoiceBank 溝通（VoiceBank Talk）
 
-給說話不清楚的人用的 Android 溝通 App 的公開網站與安裝檔。
+Android 溝通 App「VoiceBank 溝通」的公開網站與安裝檔：學會聽懂你說話的方式，再用清楚的聲音幫你說出來。
 
 - 網站：https://cychiang-ntpu.github.io/VoiceBank-Talk/
 - 安裝檔：見 [Releases](https://github.com/cychiang-ntpu/VoiceBank-Talk/releases)
