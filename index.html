@@ -20,6 +20,7 @@
   .toc { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; } .toc a { background:#fff; border:2px solid var(--line); border-radius:999px; padding:4px 14px; color:var(--ac); text-decoration:none; font-size:.95rem; }
   .shots { display:flex; gap:10px; margin:12px 0 4px; overflow:hidden; } .shots img { flex:1 1 0; min-width:0; border:2px solid var(--line); border-radius:12px; }
   .dl { display:block; text-align:center; background:var(--ac); color:#fff; text-decoration:none; font-weight:700; font-size:1.25rem; border-radius:14px; padding:18px; margin:14px 0 6px; }
+  .dl.alt { background:#fff; color:var(--ac); border:2px solid var(--ac); font-size:1.05rem; padding:12px; }
   .mut { color:var(--mut); font-size:.92em; } code { word-break:break-all; font-size:.85em; }
   ol li, ul li { margin:.3em 0; }
   footer { text-align:center; color:var(--mut); font-size:.85rem; padding:0 16px 32px; }
@@ -40,7 +41,9 @@
     <li><b>選你喜歡的聲音</b>：有很多種聲音可以選，男生、女生、高音、低音都有。</li>
   </ul>
   <figure class="shots"><img src="manual/img/talk-1-press.png" alt="溝通頁：上面是分類，中間是常用句子，下面是大大的「說話」按鈕"><img src="manual/img/talk-2-pick.png" alt="說完以後，App 列出猜到的句子讓你選"><img src="manual/img/talk-3-said.png" alt="選好的句子用大字顯示，同時說出來"></figure>
-  <p class="mut">① 按「說話」說一句。② 選你想說的。③ 大聲說出來、大字給對方看。紅框是要按的地方。</p>
+  <p class="mut">手機：① 按「說話」說一句。② 選你想說的。③ 大聲說出來、大字給對方看。紅框是要按的地方。</p>
+  <figure class="shots tab"><img src="manual/img/tab/talk-1-press.png" alt="平板的溝通頁"><img src="manual/img/tab/talk-2-pick.png" alt="平板上選你想說的"><img src="manual/img/tab/talk-3-said.png" alt="平板上大字說出來"></figure>
+  <p class="mut">平板：一樣的操作，字和按鈕更大，分類全部列在上面。</p>
 </section>
 
 <section id="manual">
@@ -88,10 +91,13 @@
 
 <section id="get">
   <h2>下載安裝</h2>
-  <p>目前的版本：<b id="ver">0.13.4</b>。Android 手機、平板（Android 8 以上，64 位元）。</p>
-  <a class="dl" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/latest">到下載頁</a>
+  <p>目前的版本：<b id="ver">0.13.4</b>。<b>手機和平板用同一個安裝檔</b>（Android 8 以上，64 位元）。</p>
+  <a class="dl" id="apk" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/download/v0.13.4/voicebank-talk-0.13.4-arm64.apk">直接下載安裝檔（手機、平板都用這個）</a>
+  <p class="mut">檔案約 830 MB（裡面有語音辨識和合成，所以平常不用網路），建議用 Wi-Fi 下載。</p>
+  <a class="dl alt" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/latest">到發布頁（GitHub）</a>
+  <p class="mut">發布頁是放每一版安裝檔的地方，可以看每一版改了什麼、下載以前的版本、核對檔案。在那裡往下找「Assets」，點 <b>voicebank-talk-…-arm64.apk</b> 就是同一個安裝檔。</p>
   <ol>
-    <li>在下載頁點 <b>voicebank-talk-…-arm64.apk</b>。檔案約 830 MB（裡面有語音辨識和合成，所以平常不用網路），建議用 Wi-Fi 下載。</li>
+    <li>按上面的「直接下載安裝檔」，等它下載完（手機上方會出現下載完成的通知）。</li>
     <li>下載完成後，點下載好的檔案。</li>
     <li>手機問「是否允許安裝不明來源的應用程式」時，按「設定」，打開「允許」，再按返回。</li>
     <li>按「安裝」。</li>
@@ -115,7 +121,7 @@
   <h3>剛開始常聽錯怎麼辦？</h3><p>這是正常的。多上幾堂課、平常選對的句子，學生就會越來越懂你。聽錯時按「都不是，選字」或「打字」改正，它也會學。</p>
   <h3>忘記同步碼了？</h3><p>在任何一台還在同步的裝置，到「設定」按「看同步碼」。</p>
   <h3>可以給醫生、治療師看嗎？</h3><p>可以。這個 App 是溝通輔具，不是醫療器材，不做診斷。</p>
-  <h3>App 打不開或有問題？</h3><p>請聯絡給你密碼的計畫人員，告訴他們發生了什麼、在哪一個畫面。</p>
+  <h3>App 打不開或有問題？</h3><p>請看下面的<a href="#contact">聯絡</a>，告訴我們發生了什麼、在哪一個畫面。</p>
 </section>
 <section id="changelog">
   <h2>版本紀錄</h2>
@@ -125,7 +131,13 @@
 
 <section id="team">
   <h2>計畫與團隊</h2>
-  <p>國立臺北大學 通訊工程學系 SMSPL 實驗室 VoiceBank 計畫研發。語音辨識與合成都在手機裡完成。</p>
+  <p>「VoiceBank 溝通」是<b>國家科學及技術委員會（國科會）補助研究計畫</b>「中文語音評估輔助系統建構初探」（115 年度，執行期間 2026/08/01～2027/07/31）的研發成果之一，由國立臺北大學通訊工程學系 SMSPL 實驗室執行。</p>
+  <ul>
+    <li>執行單位：國立臺北大學 通訊工程學系 SMSPL 實驗室</li>
+    <li>補助單位：國家科學及技術委員會</li>
+    <li>計畫主持人：江振宇 副教授（<a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">個人網頁</a>）</li>
+  </ul>
+  <p class="mut">語音辨識與語音合成都由實驗室自行研發，在手機裡完成，不把聲音送到網路上。</p>
 </section>
 
 <section id="status">
@@ -135,14 +147,18 @@
     <li>這是輔助溝通的工具，<b>不是醫療器材</b>，不做診斷，也不能取代照護。</li>
   </ul>
   <h3>網站更新紀錄</h3>
-  <ul><li>2026-12-22：網站上線；加上圖解說明書、使用例子、家人怎麼幫忙、常見問題與版本紀錄。</li></ul>
+  <ul><li>2026-12-22：加上平板的圖、直接下載安裝檔的按鈕、國科會計畫與聯絡方式。</li><li>2026-12-22：網站上線；加上圖解說明書、使用例子、家人怎麼幫忙、常見問題與版本紀錄。</li></ul>
 </section>
 
 <section id="contact">
   <h2>聯絡</h2>
-  <p>想試用、有問題，或 App 用起來不順：請聯絡給你密碼的計畫人員，告訴他們發生了什麼、在哪一個畫面。</p>
+  <ul>
+    <li><b>想試用、想了解適不適合</b>：歡迎來信 <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a>，告訴我們使用的人平常怎麼溝通、用手機還是平板。試用要先拿到密碼。</li>
+    <li><b>App 有問題、用起來不順</b>：來信告訴我們 App 的版本（在「設定」最下面）、在哪一個畫面、發生了什麼，能附上截圖更好。<b>請不要寄錄音或同步碼。</b></li>
+    <li><b>合作與研究</b>：江振宇 副教授，國立臺北大學通訊工程學系 — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+  </ul>
 </section>
 </main>
-<footer>國立臺北大學 通訊工程學系 SMSPL 實驗室　VoiceBank 計畫　·　網站最後更新 2026-12-22</footer>
+<footer>國科會補助研究計畫・國立臺北大學 通訊工程學系 SMSPL 實驗室　·　網站最後更新 2026-12-22</footer>
 </body>
 </html>
