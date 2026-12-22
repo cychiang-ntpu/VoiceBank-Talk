@@ -171,7 +171,8 @@
   a.dl.alt { background:#fff; color:var(--accent); border:2px solid var(--accent); font-size:1rem; padding:12px; }
   h3 { font-size:1.02rem; margin:1.1em 0 .2em; }
   .hero figure img { max-height:62vh; width:auto; max-width:100%; margin:0 auto; display:block; }   /* 手機截圖很高:不要佔滿整個畫面 */
-  .use3 img { max-height:70vh; width:auto; max-width:100%; margin:0 auto; display:block; }
+  @media (min-width:1100px) { .use3 { width:min(1100px, calc(100vw - 380px)); position:relative; left:50%; transform:translateX(-50%); } }   /* 寬螢幕:這一排可以比文字寬,圖才看得清楚 */
+  .use3 img { aspect-ratio:auto; object-fit:initial; width:100%; height:auto; max-height:none; }   /* 手機截圖是直的:照原本比例、填滿整格,不要被壓進橫的框 */
 </style>
 </head>
 <body class="zh">
@@ -206,11 +207,11 @@
 
 <h2>怎麼用，三張圖看懂</h2>
 <ol class="use3">
-  <li><img src="manual/img/talk-1-press.png" width="780" height="1688" loading="lazy" alt="溝通頁，紅框圈住大大的「說話」按鈕">
+  <li><a href="manual/img/talk-1-press.png" title="看大圖"><img src="manual/img/talk-1-press.png" width="780" height="1688" loading="lazy" alt="溝通頁，紅框圈住大大的「說話」按鈕"></a>
     <p><b>說</b>按「說話」，照平常的方式說一句。</p></li>
-  <li><img src="manual/img/talk-2-pick.png" width="780" height="1688" loading="lazy" alt="App 列出猜到的句子，紅框圈住第一句">
+  <li><a href="manual/img/talk-2-pick.png" title="看大圖"><img src="manual/img/talk-2-pick.png" width="780" height="1688" loading="lazy" alt="App 列出猜到的句子，紅框圈住第一句"></a>
     <p><b>選</b>App 猜你想說的，選對的那一句。</p></li>
-  <li><img src="manual/img/talk-3-said.png" width="780" height="1688" loading="lazy" alt="大字顯示選好的句子">
+  <li><a href="manual/img/talk-3-said.png" title="看大圖"><img src="manual/img/talk-3-said.png" width="780" height="1688" loading="lazy" alt="大字顯示選好的句子"></a>
     <p><b>說出來</b>用清楚的聲音說出來，也用大字給對方看。</p></li>
 </ol>
 <p class="mut">平板也一樣，字和按鈕更大，分類全部列在上面。說明書分成<a href="manual/">手機版</a>和<a href="manual/tablet.html">平板版</a>。</p>
@@ -225,9 +226,9 @@
 <p>圖解說明書：一步一張圖，紅框是要按的地方，也可以印出來。手機和平板的畫面不一樣，所以分成兩份。</p>
 <div class="cta"><a class="btn" href="manual/">說明書：手機版</a><a class="btn" href="manual/tablet.html">說明書：平板版（橫放）</a></div>
 <ol class="use3">
-  <li><img src="manual/img/shop-2-pick.png" width="780" height="1688" loading="lazy" alt="選「買東西」分類"><p><b>例子：去買東西</b>按「分類」，選「買東西」。</p></li>
-  <li><img src="manual/img/shop-3-phrase.png" width="780" height="1688" loading="lazy" alt="紅框圈住「這樣多少」"><p><b>按句子</b>按「這樣多少」，不用說話。</p></li>
-  <li><img src="manual/img/shop-4-said.png" width="780" height="1688" loading="lazy" alt="大字顯示「這樣多少」"><p><b>給店員看</b>說出來了，也可以拿給店員看。</p></li>
+  <li><a href="manual/img/shop-2-pick.png" title="看大圖"><img src="manual/img/shop-2-pick.png" width="780" height="1688" loading="lazy" alt="選「買東西」分類"></a><p><b>例子：去買東西</b>按「分類」，選「買東西」。</p></li>
+  <li><a href="manual/img/shop-3-phrase.png" title="看大圖"><img src="manual/img/shop-3-phrase.png" width="780" height="1688" loading="lazy" alt="紅框圈住「這樣多少」"></a><p><b>按句子</b>按「這樣多少」，不用說話。</p></li>
+  <li><a href="manual/img/shop-4-said.png" title="看大圖"><img src="manual/img/shop-4-said.png" width="780" height="1688" loading="lazy" alt="大字顯示「這樣多少」"></a><p><b>給店員看</b>說出來了，也可以拿給店員看。</p></li>
 </ol>
 <h2>主要的功能</h2>
 <ol>
