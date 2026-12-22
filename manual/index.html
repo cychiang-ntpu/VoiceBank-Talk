@@ -1,39 +1,196 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>說明書｜VoiceBank 溝通</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>說明書（手機版）｜VoiceBank 溝通</title>
 <style>
- :root { --fg:#111; --mut:#555; --line:#ddd; --ac:#0b5d57; --red:#d62828; }
- * { box-sizing:border-box; } body { margin:0; background:#fff; color:var(--fg); font:18px/1.6 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif; }
- header { border-bottom:3px solid var(--fg); padding:20px 16px 12px; } header .in, main { max-width:1100px; margin:0 auto; }
- h1 { margin:0; font-size:1.6rem; } header a { color:var(--ac); }
- .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; } .toc a { border:2px solid var(--fg); border-radius:999px; padding:2px 12px; color:var(--fg); text-decoration:none; font-size:.9rem; }
- main { padding:8px 16px 48px; } section { border-top:2px solid var(--line); padding-top:12px; margin-top:28px; }
- h2 { margin:0; font-size:1.4rem; } .sub { margin:.2em 0 12px; color:var(--mut); }
- .steps { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px; }
- .step { margin:0; position:relative; } .step img { width:100%; border:2px solid var(--fg); border-radius:18px; display:block; }
- .steps { counter-reset:st; } .step:not([style*=none]) { counter-increment:st; } .n::before { content:counter(st); }
- #d-tb:checked ~ main .ph-only { counter-increment:none; }
- .n { position:absolute; top:-12px; left:-10px; width:48px; height:48px; border-radius:50%; background:var(--fg); color:#fff; font-weight:800; font-size:1.5rem; display:flex; align-items:center; justify-content:center; }
- figcaption { margin-top:8px; font-weight:600; }
- .dev { margin-top:10px; font-weight:600; } .dev label { display:inline-block; border:2px solid var(--fg); border-radius:999px; padding:2px 16px; margin-left:6px; cursor:pointer; }
- #d-ph:checked ~ header label[for=d-ph], #d-tb:checked ~ header label[for=d-tb] { background:var(--fg); color:#fff; }
- .tb { display:none; } #d-tb:checked ~ main .tb { display:block; } #d-tb:checked ~ main span.tb { display:inline; } #d-tb:checked ~ main .ph, #d-tb:checked ~ main .ph-only { display:none; }
- #d-tb:checked ~ main .steps { grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
- .note { border:2px solid var(--red); border-radius:14px; padding:10px 16px; margin-top:20px; }
- @media print { .toc, header a { display:none; } section { break-inside:avoid; } .steps { grid-template-columns:repeat(4,1fr); } }
-</style></head><body>
-<input type="radio" name="dev" id="d-ph" checked hidden><input type="radio" name="dev" id="d-tb" hidden>
-<header><div class="in"><h1>VoiceBank 溝通　說明書</h1><p class="sub">一步一張圖。<b style="color:var(--red)">紅框</b>是下一步要按的地方。　<a href="../">← 回到首頁</a></p><div class="dev">看哪一種的圖：<label for="d-ph">手機</label><label for="d-tb">平板</label></div><nav class="toc"><a href="#start">第一次打開</a><a href="#talk">說一句話</a><a href="#shop">例子：去買東西</a><a href="#help">例子：需要幫忙</a><a href="#add">加自己常說的話</a><a href="#me">介紹我自己</a><a href="#lesson">教學生聽懂你</a><a href="#backup">存到雲端（備份、換手機、好幾台一起用）</a></nav></div></header>
-<main>
-<section id="start"><h2>第一次打開</h2><p class="sub">安裝好之後做一次就好。</p><div class="steps"><figure class="step"><div class="n"></div><img class="ph" src="img/start-1-password.png" alt="輸入計畫給你的密碼，按「好了」。" loading="lazy"><figcaption>輸入計畫給你的密碼，按「好了」。</figcaption><img class="tb" src="img/tab/start-1-password.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/start-2-welcome.png" alt="按「開始」上第一堂課。想先看看，按「先自己看看」。" loading="lazy"><figcaption>按「開始」上第一堂課。想先看看，按「先自己看看」。</figcaption><img class="tb" src="img/tab/start-2-welcome.png" alt="" loading="lazy"></figure></div></section>
-<section id="talk"><h2>說一句話</h2><p class="sub">最常用的方式：說，選，說出來。</p><div class="steps"><figure class="step"><div class="n"></div><img class="ph" src="img/talk-1-press.png" alt="按「說話」，照平常的方式說一句。" loading="lazy"><figcaption>按「說話」，照平常的方式說一句。</figcaption><img class="tb" src="img/tab/talk-1-press.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/talk-2-pick.png" alt="選你想說的那一句。都不是，按「都不是，選字」或「打字」。" loading="lazy"><figcaption>選你想說的那一句。都不是，按「都不是，選字」或「打字」。</figcaption><img class="tb" src="img/tab/talk-2-pick.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/talk-3-said.png" alt="App 大聲說出來，也用大字給對方看。按「好了」。" loading="lazy"><figcaption>App 大聲說出來，也用大字給對方看。按「好了」。</figcaption><img class="tb" src="img/tab/talk-3-said.png" alt="" loading="lazy"></figure></div></section>
-<section id="shop"><h2>例子：去買東西</h2><p class="sub">不用說話，按句子就好。</p><div class="steps"><figure class="step ph-only"><div class="n"></div><img class="ph" src="img/shop-1-cats.png" alt="按「分類」。" loading="lazy"><figcaption>按「分類」。</figcaption></figure><figure class="step"><div class="n"></div><img class="ph" src="img/shop-2-pick.png" alt="選「買東西」。" loading="lazy"><figcaption><span class="ph">選「買東西」。</span><span class="tb">按上面的「買東西」（平板上分類都列出來了）。</span></figcaption><img class="tb" src="img/tab/shop-2-pick.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/shop-3-phrase.png" alt="按「這樣多少」。" loading="lazy"><figcaption>按「這樣多少」。</figcaption><img class="tb" src="img/tab/shop-3-phrase.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/shop-4-said.png" alt="說出來了，拿給店員看。" loading="lazy"><figcaption>說出來了，拿給店員看。</figcaption><img class="tb" src="img/tab/shop-4-said.png" alt="" loading="lazy"></figure></div></section>
-<section id="help"><h2>例子：需要幫忙</h2><p class="sub">一按就說。</p><div class="steps"><figure class="step"><div class="n"></div><img class="ph" src="img/help-1-call.png" alt="按「叫人」。" loading="lazy"><figcaption>按「叫人」。</figcaption><img class="tb" src="img/tab/help-1-call.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/help-2-said.png" alt="App 馬上說「請快來幫我」。" loading="lazy"><figcaption>App 馬上說「請快來幫我」。</figcaption><img class="tb" src="img/tab/help-2-said.png" alt="" loading="lazy"></figure></div></section>
-<section id="add"><h2>加自己常說的話</h2><p class="sub">每個分類的最後一格都可以加。</p><div class="steps"><figure class="step"><div class="n"></div><img class="ph" src="img/add-1-tile.png" alt="按「＋ 加句子、改分類」。" loading="lazy"><figcaption>按「＋ 加句子、改分類」。</figcaption><img class="tb" src="img/tab/add-1-tile.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/add-2-type.png" alt="寫一句（可以請旁邊的人幫忙），按「加到…」。" loading="lazy"><figcaption>寫一句（可以請旁邊的人幫忙），按「加到…」。</figcaption><img class="tb" src="img/tab/add-2-type.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/add-3-done.png" alt="加好了。上面的「＋ 新的分類」可以開新的分類。" loading="lazy"><figcaption>加好了。上面的「＋ 新的分類」可以開新的分類。</figcaption><img class="tb" src="img/tab/add-3-done.png" alt="" loading="lazy"></figure></div></section>
-<section id="me"><h2>介紹我自己</h2><p class="sub">寫一次，之後一按就說。</p><div class="steps"><figure class="step"><div class="n"></div><img class="ph" src="img/me-1-settings.png" alt="到「設定」，按「我的資料」。" loading="lazy"><figcaption>到「設定」，按「我的資料」。</figcaption><img class="tb" src="img/tab/me-1-settings.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/me-2-profile.png" alt="寫名字、住哪裡、興趣、LINE ID…，按「介紹我自己」。" loading="lazy"><figcaption>寫名字、住哪裡、興趣、LINE ID…，按「介紹我自己」。</figcaption><img class="tb" src="img/tab/me-2-profile.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/me-3-said.png" alt="一次說完，LINE ID 和 email 寫在下面給對方看。" loading="lazy"><figcaption>一次說完，LINE ID 和 email 寫在下面給對方看。</figcaption><img class="tb" src="img/tab/me-3-said.png" alt="" loading="lazy"></figure></div></section>
-<section id="lesson"><h2>教學生聽懂你</h2><p class="sub">每天幾句，越來越懂你。</p><div class="steps"><figure class="step"><div class="n"></div><img class="ph" src="img/lesson-1-student.png" alt="到「阿福」（學生）那一頁，按綠色的按鈕，照畫面念或聽。" loading="lazy"><figcaption>到「阿福」（學生）那一頁，按綠色的按鈕，照畫面念或聽。</figcaption><img class="tb" src="img/tab/lesson-1-student.png" alt="" loading="lazy"></figure></div></section>
-<section id="backup"><h2>存到雲端（備份、換手機、好幾台一起用）</h2><p class="sub">請家人幫忙做一次。</p><div class="steps"><figure class="step"><div class="n"></div><img class="ph" src="img/backup-1-settings.png" alt="到「設定」，按「把資料存出去」。" loading="lazy"><figcaption>到「設定」，按「把資料存出去」。</figcaption><img class="tb" src="img/tab/backup-1-settings.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/backup-2-cloud.png" alt="按「選雲端」，選 Google 雲端硬碟，存一個檔。" loading="lazy"><figcaption>按「選雲端」，選 Google 雲端硬碟，存一個檔。</figcaption><img class="tb" src="img/tab/backup-2-cloud.png" alt="" loading="lazy"></figure><figure class="step"><div class="n"></div><img class="ph" src="img/backup-3-code.png" alt="把同步碼抄在紙上收好，按「抄好了」。別台要用同一個檔和這組碼。" loading="lazy"><figcaption>把同步碼抄在紙上收好，按「抄好了」。別台要用同一個檔和這組碼。</figcaption><img class="tb" src="img/tab/backup-3-code.png" alt="" loading="lazy"></figure></div></section>
+  /* 和說明書網頁版同一套：上方導覽列、☰ 清單、一次看一頁、上一頁／下一頁 */
+  :root { --bg: #ffffff; --panel: #ffffff; --fg: #1a1a1a; --muted: #5b6470; --line: #d5dbe2;
+          --accent: #0b5cab; --on-accent: #ffffff; --accent-bg: #e8f1fb; --warn-bg: #fff6e0; --warn: #9a6700;
+          --w: 760px; --side: 300px; --barh: 57px; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 74px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; padding-top: var(--barh); background: var(--bg); color: var(--fg); overflow-wrap: break-word;
+         font: 17px/1.75 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  @media (min-width: 1000px) { body { font-size: 18px; } }
 
-<p class="note">圖裡的名字（王小明、阿福）都是例子。你的畫面會有你自己的名字和句子。按錯了不用怕：每個畫面都有「取消」或「返回」，刪除這類重要的事都會問兩次。</p>
-</main></body></html>
+  #bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff;
+         box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  #bar .in { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; }
+  #bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16);
+                color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+  #bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden;
+                text-overflow: ellipsis; color: #fff; text-decoration: none; }
+  #bar .count { flex: none; font-size: .82rem; opacity: .9; }
+  @media (max-width: 520px) { #bar .count { display: none; } }
+  #bar select { flex: none; font: inherit; font-size: .9rem; height: 40px; max-width: 34vw; padding: 0 6px; border-radius: 8px;
+                border: 1px solid rgba(255,255,255,.5); background: #fff; color: var(--fg); }
+  #bar label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #prog { height: 3px; background: rgba(255,255,255,.3); }
+  #prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+  #menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+  #menu.open { display: block; }
+  #menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 360px); background: #fff; overflow-y: auto;
+                 padding: 14px 12px 30px; }
+  #menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 10px; }
+  #menu .grp { font-size: .8rem; color: var(--muted); padding: 14px 8px 4px; letter-spacing: .05em; }
+  #menu a { display: flex; gap: 12px; align-items: center; padding: 11px 8px; border-radius: 10px; color: var(--fg);
+            text-decoration: none; font-size: 1.03rem; line-height: 1.4; }
+  #menu a.on { background: var(--accent-bg); font-weight: 700; }
+  #menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff;
+               font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+  #menu a.home .n { background: var(--muted); }
+  #menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+  #menu a.sub::before { content: "↳"; color: var(--muted); margin-right: -4px; }
+
+  main { max-width: var(--w); margin: 0 auto;
+         padding: 14px max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+  @media (min-width: 1000px) {   /* 寬螢幕：清單固定在左邊 */
+    body #bar button { display: none; }
+    body #menu { display: block; inset: var(--barh) auto 0 0; width: var(--side); background: none; z-index: 5;
+                    border-right: 1px solid var(--line); }
+    body #menu .sheet { width: 100%; }
+    body #bar .in { padding-left: 20px; }
+    body main { margin-left: calc(var(--side) + max(24px, (100vw - var(--side) - var(--w)) / 2)); margin-right: 24px; }
+  }
+
+  section.page { display: none; }
+  section.page.on { display: block; }
+  h1 { font-size: clamp(1.55rem, 4.4vw + .55rem, 2.3rem); line-height: 1.3; margin: 18px 0 14px; text-wrap: balance; }
+  h1 .nb { display: inline-block; }
+  h2 { font-size: clamp(1.4rem, 1.6vw + 1.1rem, 1.75rem); line-height: 1.35; margin: 14px 0 14px; padding-bottom: 10px;
+       border-bottom: 3px solid var(--accent); text-wrap: balance; }
+  #home h2, #page-i18n h2 { font-size: 1.35rem; margin-top: 40px; padding: 26px 0 0; border: 0; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.12rem; line-height: 1.4; margin: 30px 0 8px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  .card h3 { border: 0; padding: 0; margin-top: 0; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, select:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+  img { max-width: 100%; height: auto; }
+
+  .lead { font-size: 1.2rem; line-height: 1.6; margin: 0 0 12px; font-weight: 600; }
+  .hero { display: grid; gap: 18px; align-items: center; }
+  .hero figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+  .hero img { display: block; width: 100%; border-radius: 8px; }
+  .hero figcaption { font-size: .88rem; line-height: 1.5; color: var(--muted); padding: 6px 4px 2px; }
+  @media (min-width: 700px) { .hero { grid-template-columns: 1fr 320px; gap: 26px; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px;
+         border-radius: 10px; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600;
+         text-align: center; line-height: 1.35; }
+  .btn:hover, .linkcard:hover { filter: brightness(1.1); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .cta { display: grid; gap: 10px; margin: 20px 0 6px; }
+  @media (min-width: 620px) { .cta { grid-template-columns: repeat(3, 1fr); } }
+  .links { display: grid; gap: 12px; margin: 16px 0 18px; }
+  @media (min-width: 620px) { .links { grid-template-columns: 1fr 1fr; } }
+  .linkcard { display: block; padding: 16px 18px; border-radius: 14px; background: var(--accent); color: var(--on-accent);
+              text-decoration: none; line-height: 1.5; }
+  .linkcard b { display: block; font-size: 1.2rem; }
+  .linkcard span { font-size: .95rem; opacity: .92; }
+  .tiles { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0; }
+  @media (min-width: 620px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .tiles li { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+  .tiles li strong { display: block; margin-bottom: 2px; }
+
+  .feats { display: grid; gap: 10px; margin: 22px 0 0; }
+  .feats div { padding: 14px 16px; background: var(--accent-bg); border-radius: 12px; line-height: 1.6; }
+  .feats b { display: block; font-size: 1.08rem; }
+  .use3 { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 12px; counter-reset: u; }
+  .use3 li { position: relative; margin: 0; padding: 54px 10px 10px; border: 1px solid var(--line); border-radius: 14px; counter-increment: u; }
+  .use3 li::before { content: counter(u); position: absolute; left: 10px; top: 10px; width: 36px; height: 36px; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .use3 img { display: block; width: 100%; aspect-ratio: 1200 / 760; object-fit: contain; border-radius: 8px; }
+  .use3 p { margin: 8px 4px 2px; font-size: .97rem; line-height: 1.55; }
+  .use3 b { display: block; font-size: 1.1rem; }
+  @media (min-width: 760px) { .use3 { grid-template-columns: repeat(3, 1fr); } }
+  .go { display: grid; gap: 10px; }
+  .tile { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--fg); }
+  .tile:hover { border-color: var(--accent); background: var(--accent-bg); }
+  .tile b { display: block; color: var(--accent); font-size: 1.1rem; }
+  .tile b::after { content: " ›"; }
+  .tile span { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+  .fcols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 18px; }
+  .fcols b { display: block; color: var(--fg); margin-bottom: 2px; }
+  .fcols a { display: block; padding: 6px 0; text-decoration: none; }
+  @media (min-width: 620px) { .feats, .fcols { grid-template-columns: repeat(3, 1fr); } .go { grid-template-columns: 1fr 1fr; } }
+  figure.photo { margin: 16px auto; max-width: 440px; }
+  figure.photo img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+  figure.photo.wide { max-width: 560px; }
+  figure.photo figcaption { font-size: .9rem; line-height: 1.5; color: var(--muted); padding: 6px 2px 0; }
+  .download { background: var(--accent-bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0; }
+  .download .ver { font-family: ui-monospace, Consolas, monospace; color: var(--muted); font-size: .92rem; }
+  .download .btn { margin: 0 8px 8px 0; }
+  .note { background: var(--warn-bg); border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 16px 0; background: var(--accent-bg); }
+  .steps li { margin-bottom: 10px; padding-left: 2px; }
+
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { width: 9em; color: var(--muted); font-weight: 600; }
+  table.log th { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; font-size: .92rem; }
+  @media (max-width: 620px) {   /* 手機：表格每一列疊成上下兩行 */
+    tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    th, td { display: block; width: auto; padding: 0; border: 0; }
+    th { font-size: .92rem; margin-bottom: 2px; }
+  }
+  details.more { margin: 0 0 18px; }
+  details.more summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 8px;
+                         color: var(--accent); font-weight: 600; list-style: none; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "＋"; }
+  details.more[open] summary::before { content: "－"; }
+
+  .pager { display: flex; gap: 10px; margin-top: 40px; }
+  .pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px;
+             text-decoration: none; color: var(--fg); font-size: .97rem; line-height: 1.35; }
+  .pager a small { display: block; color: var(--muted); font-size: .78rem; }
+  .pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pager a.next small { color: rgba(255,255,255,.85); }
+  .pager a.off { visibility: hidden; }
+
+  .tnote { margin-top: 28px; color: var(--muted); font-size: .88rem; }
+  footer .rev { margin: 12px 0 0; font-size: .85rem; }
+  body.zh .rev-x, body:not(.zh) .rev-zh { display: none; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  @media print { #bar, #menu, .pager, .cta { display: none !important; } body { padding: 0; }
+                 section.page { display: block; } body main { margin: 0 auto; } }
+
+  .mut { color:var(--muted); font-size:.92em; }
+  a.dl { display:block; text-align:center; background:var(--accent); color:var(--on-accent); text-decoration:none; font-weight:700; font-size:1.15rem; border-radius:12px; padding:16px; margin:14px 0 6px; }
+  a.dl.alt { background:#fff; color:var(--accent); border:2px solid var(--accent); font-size:1rem; padding:12px; }
+  h3 { font-size:1.02rem; margin:1.1em 0 .2em; }
+  .hero figure img { max-height:62vh; width:auto; max-width:100%; margin:0 auto; display:block; }   /* 手機截圖很高:不要佔滿整個畫面 */
+  .use3 img { max-height:70vh; width:auto; max-width:100%; margin:0 auto; display:block; }
+
+  .steps { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:22px; margin-top:12px; } .steps.wide { grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); }
+  .step { margin:0; position:relative; } .step img { width:100%; height:auto; border:2px solid #222; border-radius:16px; display:block; }
+  .step .n { position:absolute; top:-12px; left:-10px; width:46px; height:46px; border-radius:50%; background:#222; color:#fff; font-weight:800; font-size:1.45rem; display:flex; align-items:center; justify-content:center; }
+  .step figcaption { margin-top:8px; font-weight:600; }
+  @media (max-width:600px) { .steps.wide { grid-template-columns:1fr; } }
+  @media print { section.page { break-before:page; } .step { break-inside:avoid; } }
+</style></head>
+<body class="zh" data-site="說明書（手機版）">
+<div id="bar"><div class="in"><button type="button" aria-label="頁面清單">&#9776;</button><a class="where" href="#home">說明書（手機版）</a><div class="count"></div></div><div id="prog"><i></i></div></div>
+<div id="menu"><div class="sheet"></div></div>
+<main><h1 id="title">VoiceBank 溝通　說明書 <span class="nb">（手機版）</span></h1>
+<div id="page-zh">
+<section class="page" id="home" data-title="說明書首頁">
+<p class="lead">一步一張圖，<b style="color:#d62828">紅框</b>是下一步要按的地方。</p>
+<p>這是<b>手機版</b>的說明書。用平板的話，請看<a href="tablet.html">平板版（橫放）</a>。想印出來：用瀏覽器的「列印」，會一次印出全部的步驟。</p>
+<p class="mut">圖裡的名字（王小明、阿福）都是例子，你的畫面會有你自己的名字和句子。按錯了不用怕：每個畫面都有「取消」或「返回」，刪除這類重要的事都會問兩次。</p>
+<div class="cta"><a class="btn" href="#start">從第一次打開開始看</a><a class="btn ghost" href="../">回到網站首頁</a></div>
+<h2>想看哪一段？</h2><div class="go" id="go"></div></section>
+<section class="page" id="start" data-group="開始用" data-title="第一次打開" data-blurb="安裝好之後做一次就好。"><h2>第一次打開</h2><p class="mut">安裝好之後做一次就好。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/start-1-password.png" loading="lazy" alt="輸入計畫給你的密碼，按「好了」。"><figcaption>輸入計畫給你的密碼，按「好了」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/start-2-welcome.png" loading="lazy" alt="按「開始」上第一堂課。想先看看，按「先自己看看」。"><figcaption>按「開始」上第一堂課。想先看看，按「先自己看看」。</figcaption></figure></div></section>
+<section class="page" id="talk" data-title="說一句話" data-blurb="最常用的方式：說，選，說出來。"><h2>說一句話</h2><p class="mut">最常用的方式：說，選，說出來。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/talk-1-press.png" loading="lazy" alt="按「說話」，照平常的方式說一句。"><figcaption>按「說話」，照平常的方式說一句。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/talk-2-pick.png" loading="lazy" alt="選你想說的那一句。都不是，按「都不是，選字」或「打字」。"><figcaption>選你想說的那一句。都不是，按「都不是，選字」或「打字」。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/talk-3-said.png" loading="lazy" alt="App 大聲說出來，也用大字給對方看。按「好了」。"><figcaption>App 大聲說出來，也用大字給對方看。按「好了」。</figcaption></figure></div></section>
+<section class="page" id="shop" data-group="例子" data-title="去買東西" data-blurb="不用說話，按句子就好。"><h2>去買東西</h2><p class="mut">不用說話，按句子就好。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/shop-1-cats.png" loading="lazy" alt="按「分類」。"><figcaption>按「分類」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/shop-2-pick.png" loading="lazy" alt="選「買東西」。"><figcaption>選「買東西」。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/shop-3-phrase.png" loading="lazy" alt="按「這樣多少」。"><figcaption>按「這樣多少」。</figcaption></figure><figure class="step"><div class="n">4</div><img src="img/shop-4-said.png" loading="lazy" alt="說出來了，拿給店員看。"><figcaption>說出來了，拿給店員看。</figcaption></figure></div></section>
+<section class="page" id="help" data-title="需要幫忙" data-blurb="一按就說。"><h2>需要幫忙</h2><p class="mut">一按就說。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/help-1-call.png" loading="lazy" alt="按「叫人」。"><figcaption>按「叫人」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/help-2-said.png" loading="lazy" alt="App 馬上說「請快來幫我」。"><figcaption>App 馬上說「請快來幫我」。</figcaption></figure></div></section>
+<section class="page" id="add" data-group="讓它更好用" data-title="加自己常說的話" data-blurb="每個分類的最後一格都可以加。"><h2>加自己常說的話</h2><p class="mut">每個分類的最後一格都可以加。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/add-1-tile.png" loading="lazy" alt="按「＋ 加句子、改分類」。"><figcaption>按「＋ 加句子、改分類」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/add-2-type.png" loading="lazy" alt="寫一句（可以請旁邊的人幫忙），按「加到…」。"><figcaption>寫一句（可以請旁邊的人幫忙），按「加到…」。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/add-3-done.png" loading="lazy" alt="加好了。上面的「＋ 新的分類」可以開新的分類。"><figcaption>加好了。上面的「＋ 新的分類」可以開新的分類。</figcaption></figure></div></section>
+<section class="page" id="me" data-title="介紹我自己" data-blurb="寫一次，之後一按就說。"><h2>介紹我自己</h2><p class="mut">寫一次，之後一按就說。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/me-1-settings.png" loading="lazy" alt="到「設定」，按「我的資料」。"><figcaption>到「設定」，按「我的資料」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/me-2-profile.png" loading="lazy" alt="寫名字、住哪裡、興趣、LINE ID…，按「介紹我自己」。"><figcaption>寫名字、住哪裡、興趣、LINE ID…，按「介紹我自己」。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/me-3-said.png" loading="lazy" alt="一次說完，LINE ID 和 email 寫在下面給對方看。"><figcaption>一次說完，LINE ID 和 email 寫在下面給對方看。</figcaption></figure></div></section>
+<section class="page" id="lesson" data-title="教學生聽懂你" data-blurb="每天幾句，越來越懂你。"><h2>教學生聽懂你</h2><p class="mut">每天幾句，越來越懂你。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/lesson-1-student.png" loading="lazy" alt="到「阿福」（學生）那一頁，按綠色的按鈕，照畫面念或聽。"><figcaption>到「阿福」（學生）那一頁，按綠色的按鈕，照畫面念或聽。</figcaption></figure></div></section>
+<section class="page" id="backup" data-title="存到雲端" data-blurb="備份、換手機、好幾台一起用。請家人幫忙做一次。"><h2>存到雲端</h2><p class="mut">備份、換手機、好幾台一起用。請家人幫忙做一次。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/backup-1-settings.png" loading="lazy" alt="到「設定」，按「把資料存出去」。"><figcaption>到「設定」，按「把資料存出去」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/backup-2-cloud.png" loading="lazy" alt="按「選雲端」，選 Google 雲端硬碟，存一個檔。"><figcaption>按「選雲端」，選 Google 雲端硬碟，存一個檔。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/backup-3-code.png" loading="lazy" alt="把同步碼抄在紙上收好，按「抄好了」。別台要用同一個檔和這組碼。"><figcaption>把同步碼抄在紙上收好，按「抄好了」。別台要用同一個檔和這組碼。</figcaption></figure></div></section>
+</div>
+<footer><div class="fcols" id="fnav"></div><span id="ftext"><a href="../">VoiceBank 溝通 網站首頁</a> · <a href="tablet.html">說明書：平板版（橫放）</a> · 國科會補助研究計畫 · 國立臺北大學通訊工程學系 SMSPL 實驗室</span></footer>
+</main><script src="../site.js"></script></body></html>
