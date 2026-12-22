@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>VoiceBank 溝通（VoiceBank Talk）</title>
+<meta name="description" content="給說話不清楚的人用的溝通 App：用自己的聲音說出來，越用越聽得懂你。不連網、不用帳號，資料只在你的裝置裡。">
+<style>
+  :root { --fg:#12302d; --mut:#54706c; --line:#c9d6d3; --ac:#0b5d57; --ac2:#dcecea; --bg:#f3f6f5; --w:760px; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.75 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif; }
+  header { background:var(--ac); color:#fff; padding:28px 16px; }
+  header .in, main { max-width:var(--w); margin:0 auto; }
+  h1 { margin:0; font-size:1.8rem; } header p { margin:.4em 0 0; opacity:.92; }
+  main { padding:8px 16px 48px; }
+  section { background:#fff; border:2px solid var(--line); border-radius:16px; padding:6px 20px 16px; margin:18px 0; }
+  h2 { font-size:1.3rem; margin:.8em 0 .3em; }
+  .dl { display:block; text-align:center; background:var(--ac); color:#fff; text-decoration:none; font-weight:700; font-size:1.25rem; border-radius:14px; padding:18px; margin:14px 0 6px; }
+  .mut { color:var(--mut); font-size:.92em; } code { word-break:break-all; font-size:.85em; }
+  ol li, ul li { margin:.3em 0; }
+  footer { text-align:center; color:var(--mut); font-size:.85rem; padding:0 16px 32px; }
+</style>
+</head>
+<body>
+<header><div class="in"><h1>VoiceBank 溝通</h1><p>給說話不清楚的人用的溝通 App。用自己的聲音說出來，越用越聽得懂你。</p></div></header>
+<main>
+<section>
+  <h2>下載</h2>
+  <p>目前的版本：<b id="ver">0.13.3</b>。Android 手機、平板（Android 8 以上，64 位元）。</p>
+  <a class="dl" id="get" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/latest">到下載頁</a>
+  <p class="mut">在下載頁點 <b>voicebank-talk-…-arm64.apk</b>。檔案約 830 MB（裡面有語音辨識和合成的模型，所以不用連網路），建議用 Wi-Fi 下載。</p>
+</section>
+<section>
+  <h2>安裝</h2>
+  <ol>
+    <li>下載完成後，點下載好的檔案。</li>
+    <li>手機問「是否允許安裝不明來源的應用程式」時，按「設定」，打開「允許」，再按返回。</li>
+    <li>按「安裝」。第一次打開時，請輸入我們給你的密碼。</li>
+  </ol>
+  <p class="mut">已經裝過的人：直接裝新的就會更新，資料都會留著。App 有新版時，會在 App 裡提醒你。</p>
+</section>
+<section>
+  <h2>你的資料</h2>
+  <ul>
+    <li>錄音、句子、對話紀錄，都只存在你的裝置裡。不用帳號，我們拿不到。</li>
+    <li>App 只會連一次網路去看「有沒有新版」，只讀版本號，什麼都不送出去。</li>
+    <li>要換手機或好幾台一起用時，可以把資料鎖起來放到你自己的雲端硬碟；要有你的同步碼才打得開。</li>
+    <li>對話紀錄裡有別人的聲音。要同步或給別人看之前，請先得到對方同意。</li>
+  </ul>
+</section>
+<section>
+  <h2>核對下載的檔案（進階）</h2>
+  <p class="mut">下載頁上每個安裝檔都附有 <code>.sha256</code>。安裝檔的簽章憑證 SHA-256 指紋是：<br><code>59:22:1F:C9:03:A5:77:0C:F6:BA:D0:FE:41:49:97:9A:72:86:A8:AA:F1:02:47:9D:11:46:20:35:D5:39:32:41</code></p>
+</section>
+</main>
+<footer>國立臺北大學　VoiceBank 計畫</footer>
+</body>
+</html>
