@@ -3,37 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>VoiceBank 溝通（VoiceBank Talk）</title>
-<meta name="description" content="VoiceBank 溝通：學會聽懂你說話的方式，再用清楚的聲音幫你說出來。不用帳號，資料只在你的裝置裡。">
+<meta name="description" content="VoiceBank 溝通：學會聽懂你說話的方式，再用清楚的聲音幫你說出來。手機、平板都能用，不用帳號，資料只在你的裝置裡。國科會補助、國立臺北大學研發。">
+<meta property="og:title" content="VoiceBank 溝通">
+<meta property="og:description" content="學會聽懂你說話的方式，再用清楚的聲音幫你說出來。國科會補助、國立臺北大學研發。">
+<meta property="og:type" content="website">
 <style>
-  :root { --fg:#12302d; --mut:#54706c; --line:#c9d6d3; --ac:#0b5d57; --ac2:#dcecea; --bg:#f3f6f5; --w:760px; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.75 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif; }
-  header { background:var(--ac); color:#fff; padding:28px 16px; }
-  header .in, main { max-width:var(--w); margin:0 auto; }
-  h1 { margin:0; font-size:1.8rem; } header p { margin:.4em 0 0; opacity:.92; }
-  main { padding:8px 16px 48px; }
-  section { background:#fff; border:2px solid var(--line); border-radius:16px; padding:6px 20px 16px; margin:18px 0; }
-  h2 { font-size:1.3rem; margin:.8em 0 .3em; } h3 { font-size:1.05rem; margin:1em 0 .1em; }
-  .toc { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; } .toc a { background:#fff; border:2px solid var(--line); border-radius:999px; padding:4px 14px; color:var(--ac); text-decoration:none; font-size:.95rem; }
-  .shots { display:flex; gap:10px; margin:12px 0 4px; overflow:hidden; } .shots img { flex:1 1 0; min-width:0; border:2px solid var(--line); border-radius:12px; }
-  .dl { display:block; text-align:center; background:var(--ac); color:#fff; text-decoration:none; font-weight:700; font-size:1.25rem; border-radius:14px; padding:18px; margin:14px 0 6px; }
-  .dl.alt { background:#fff; color:var(--ac); border:2px solid var(--ac); font-size:1.05rem; padding:12px; }
-  .mut { color:var(--mut); font-size:.92em; } code { word-break:break-all; font-size:.85em; }
-  ol li, ul li { margin:.3em 0; }
-  footer { text-align:center; color:var(--mut); font-size:.85rem; padding:0 16px 32px; }
+  /* 和說明書網頁版同一套：上方導覽列、☰ 清單、一次看一頁、上一頁／下一頁 */
+  :root { --bg: #ffffff; --panel: #ffffff; --fg: #1a1a1a; --muted: #5b6470; --line: #d5dbe2;
+          --accent: #0b5cab; --on-accent: #ffffff; --accent-bg: #e8f1fb; --warn-bg: #fff6e0; --warn: #9a6700;
+          --w: 760px; --side: 300px; --barh: 57px; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 74px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; padding-top: var(--barh); background: var(--bg); color: var(--fg); overflow-wrap: break-word;
+         font: 17px/1.75 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  @media (min-width: 1000px) { body { font-size: 18px; } }
+
+  #bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff;
+         box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  #bar .in { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; }
+  #bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16);
+                color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+  #bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden;
+                text-overflow: ellipsis; color: #fff; text-decoration: none; }
+  #bar .count { flex: none; font-size: .82rem; opacity: .9; }
+  @media (max-width: 520px) { #bar .count { display: none; } }
+  #bar select { flex: none; font: inherit; font-size: .9rem; height: 40px; max-width: 34vw; padding: 0 6px; border-radius: 8px;
+                border: 1px solid rgba(255,255,255,.5); background: #fff; color: var(--fg); }
+  #bar label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #prog { height: 3px; background: rgba(255,255,255,.3); }
+  #prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+  #menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+  #menu.open { display: block; }
+  #menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 360px); background: #fff; overflow-y: auto;
+                 padding: 14px 12px 30px; }
+  #menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 10px; }
+  #menu .grp { font-size: .8rem; color: var(--muted); padding: 14px 8px 4px; letter-spacing: .05em; }
+  #menu a { display: flex; gap: 12px; align-items: center; padding: 11px 8px; border-radius: 10px; color: var(--fg);
+            text-decoration: none; font-size: 1.03rem; line-height: 1.4; }
+  #menu a.on { background: var(--accent-bg); font-weight: 700; }
+  #menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff;
+               font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+  #menu a.home .n { background: var(--muted); }
+  #menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+  #menu a.sub::before { content: "↳"; color: var(--muted); margin-right: -4px; }
+
+  main { max-width: var(--w); margin: 0 auto;
+         padding: 14px max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+  @media (min-width: 1000px) {   /* 寬螢幕：清單固定在左邊 */
+    body #bar button { display: none; }
+    body #menu { display: block; inset: var(--barh) auto 0 0; width: var(--side); background: none; z-index: 5;
+                    border-right: 1px solid var(--line); }
+    body #menu .sheet { width: 100%; }
+    body #bar .in { padding-left: 20px; }
+    body main { margin-left: calc(var(--side) + max(24px, (100vw - var(--side) - var(--w)) / 2)); margin-right: 24px; }
+  }
+
+  section.page { display: none; }
+  section.page.on { display: block; }
+  h1 { font-size: clamp(1.55rem, 4.4vw + .55rem, 2.3rem); line-height: 1.3; margin: 18px 0 14px; text-wrap: balance; }
+  h1 .nb { display: inline-block; }
+  h2 { font-size: clamp(1.4rem, 1.6vw + 1.1rem, 1.75rem); line-height: 1.35; margin: 14px 0 14px; padding-bottom: 10px;
+       border-bottom: 3px solid var(--accent); text-wrap: balance; }
+  #home h2, #page-i18n h2 { font-size: 1.35rem; margin-top: 40px; padding: 26px 0 0; border: 0; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.12rem; line-height: 1.4; margin: 30px 0 8px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  .card h3 { border: 0; padding: 0; margin-top: 0; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, select:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+  img { max-width: 100%; height: auto; }
+
+  .lead { font-size: 1.2rem; line-height: 1.6; margin: 0 0 12px; font-weight: 600; }
+  .hero { display: grid; gap: 18px; align-items: center; }
+  .hero figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+  .hero img { display: block; width: 100%; border-radius: 8px; }
+  .hero figcaption { font-size: .88rem; line-height: 1.5; color: var(--muted); padding: 6px 4px 2px; }
+  @media (min-width: 700px) { .hero { grid-template-columns: 1fr 320px; gap: 26px; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px;
+         border-radius: 10px; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600;
+         text-align: center; line-height: 1.35; }
+  .btn:hover, .linkcard:hover { filter: brightness(1.1); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .cta { display: grid; gap: 10px; margin: 20px 0 6px; }
+  @media (min-width: 620px) { .cta { grid-template-columns: repeat(3, 1fr); } }
+  .links { display: grid; gap: 12px; margin: 16px 0 18px; }
+  @media (min-width: 620px) { .links { grid-template-columns: 1fr 1fr; } }
+  .linkcard { display: block; padding: 16px 18px; border-radius: 14px; background: var(--accent); color: var(--on-accent);
+              text-decoration: none; line-height: 1.5; }
+  .linkcard b { display: block; font-size: 1.2rem; }
+  .linkcard span { font-size: .95rem; opacity: .92; }
+  .tiles { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0; }
+  @media (min-width: 620px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .tiles li { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+  .tiles li strong { display: block; margin-bottom: 2px; }
+
+  .feats { display: grid; gap: 10px; margin: 22px 0 0; }
+  .feats div { padding: 14px 16px; background: var(--accent-bg); border-radius: 12px; line-height: 1.6; }
+  .feats b { display: block; font-size: 1.08rem; }
+  .use3 { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 12px; counter-reset: u; }
+  .use3 li { position: relative; margin: 0; padding: 54px 10px 10px; border: 1px solid var(--line); border-radius: 14px; counter-increment: u; }
+  .use3 li::before { content: counter(u); position: absolute; left: 10px; top: 10px; width: 36px; height: 36px; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .use3 img { display: block; width: 100%; aspect-ratio: 1200 / 760; object-fit: contain; border-radius: 8px; }
+  .use3 p { margin: 8px 4px 2px; font-size: .97rem; line-height: 1.55; }
+  .use3 b { display: block; font-size: 1.1rem; }
+  @media (min-width: 760px) { .use3 { grid-template-columns: repeat(3, 1fr); } }
+  .go { display: grid; gap: 10px; }
+  .tile { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--fg); }
+  .tile:hover { border-color: var(--accent); background: var(--accent-bg); }
+  .tile b { display: block; color: var(--accent); font-size: 1.1rem; }
+  .tile b::after { content: " ›"; }
+  .tile span { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+  .fcols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 18px; }
+  .fcols b { display: block; color: var(--fg); margin-bottom: 2px; }
+  .fcols a { display: block; padding: 6px 0; text-decoration: none; }
+  @media (min-width: 620px) { .feats, .fcols { grid-template-columns: repeat(3, 1fr); } .go { grid-template-columns: 1fr 1fr; } }
+  figure.photo { margin: 16px auto; max-width: 440px; }
+  figure.photo img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+  figure.photo.wide { max-width: 560px; }
+  figure.photo figcaption { font-size: .9rem; line-height: 1.5; color: var(--muted); padding: 6px 2px 0; }
+  .download { background: var(--accent-bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0; }
+  .download .ver { font-family: ui-monospace, Consolas, monospace; color: var(--muted); font-size: .92rem; }
+  .download .btn { margin: 0 8px 8px 0; }
+  .note { background: var(--warn-bg); border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 16px 0; background: var(--accent-bg); }
+  .steps li { margin-bottom: 10px; padding-left: 2px; }
+
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { width: 9em; color: var(--muted); font-weight: 600; }
+  table.log th { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; font-size: .92rem; }
+  @media (max-width: 620px) {   /* 手機：表格每一列疊成上下兩行 */
+    tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    th, td { display: block; width: auto; padding: 0; border: 0; }
+    th { font-size: .92rem; margin-bottom: 2px; }
+  }
+  details.more { margin: 0 0 18px; }
+  details.more summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 8px;
+                         color: var(--accent); font-weight: 600; list-style: none; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "＋"; }
+  details.more[open] summary::before { content: "－"; }
+
+  .pager { display: flex; gap: 10px; margin-top: 40px; }
+  .pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px;
+             text-decoration: none; color: var(--fg); font-size: .97rem; line-height: 1.35; }
+  .pager a small { display: block; color: var(--muted); font-size: .78rem; }
+  .pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pager a.next small { color: rgba(255,255,255,.85); }
+  .pager a.off { visibility: hidden; }
+
+  .tnote { margin-top: 28px; color: var(--muted); font-size: .88rem; }
+  footer .rev { margin: 12px 0 0; font-size: .85rem; }
+  body.zh .rev-x, body:not(.zh) .rev-zh { display: none; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  @media print { #bar, #menu, .pager, .cta { display: none !important; } body { padding: 0; }
+                 section.page { display: block; } body main { margin: 0 auto; } }
+
+  .mut { color:var(--muted); font-size:.92em; }
+  a.dl { display:block; text-align:center; background:var(--accent); color:var(--on-accent); text-decoration:none; font-weight:700; font-size:1.15rem; border-radius:12px; padding:16px; margin:14px 0 6px; }
+  a.dl.alt { background:#fff; color:var(--accent); border:2px solid var(--accent); font-size:1rem; padding:12px; }
+  h3 { font-size:1.02rem; margin:1.1em 0 .2em; }
+  .hero figure img { max-height:62vh; width:auto; max-width:100%; margin:0 auto; display:block; }   /* 手機截圖很高:不要佔滿整個畫面 */
+  .use3 img { max-height:70vh; width:auto; max-width:100%; margin:0 auto; display:block; }
 </style>
 </head>
-<body>
-<header><div class="in"><h1>VoiceBank 溝通</h1><p>你說話，它學會聽懂你，再用清楚的聲音幫你說出來。越用越懂你。</p></div></header>
+<body class="zh">
+<div id="bar"><div class="in">
+  <button type="button" aria-label="頁面清單">&#9776;</button>
+  <a class="where" href="#home">VoiceBank 溝通</a><div class="count"></div>
+</div><div id="prog"><i></i></div></div>
+<div id="menu"><div class="sheet"></div></div>
 <main>
-<nav class="toc" aria-label="目錄"><a href="#what">這是什麼</a><a href="manual/">說明書（圖解）</a><a href="#how">怎麼用</a><a href="#family">家人怎麼幫忙</a><a href="#start">第一次使用</a><a href="#get">下載安裝</a><a href="#privacy">你的資料</a><a href="#faq">常見問題</a><a href="#changelog">版本紀錄</a><a href="#team">計畫與團隊</a><a href="#status">現況與聲明</a><a href="#contact">聯絡</a></nav>
+<h1 id="title">VoiceBank 溝通 <span class="nb">（VoiceBank Talk）</span></h1>
+<div id="page-zh">
 
-<section id="what">
-  <h2>這是什麼</h2>
-  <p>每個人說話的方式都不一樣。「VoiceBank 溝通」會慢慢學會聽懂<b>你</b>說話的方式，再用清楚的聲音幫你說出來，讓第一次見面的人也聽得懂你。</p>
+<section class="page" id="home" data-title="首頁">
+<div class="hero">
+<div>
+<p class="lead">你說話，它學會聽懂你，再用清楚的聲音幫你說出來。</p>
+<p>「VoiceBank 溝通」是國立臺北大學研發的 Android 溝通 App，手機、平板都能用。越用越懂你，讓第一次見面的人也聽得懂你。</p>
+</div>
+<figure><img src="manual/img/talk-3-said.png" width="780" height="1688" loading="lazy" alt="大字顯示「我想喝水」並說出來"><figcaption>選好的話用大字顯示，同時說出來。</figcaption></figure>
+</div>
+<div class="cta">
+  <a class="btn" href="#manual">看怎麼用</a>
+  <a class="btn" href="#download">下載安裝</a>
+  <a class="btn ghost" href="#contact">想試用、想聯絡</a>
+</div>
+
+<div class="feats">
+  <div><b>越用越懂你</b>App 裡的「學生」會學你說話的方式，每天練幾句就越來越準。</div>
+  <div><b>不用說也行</b>常用句子分好類，按一下就說；也可以打字。</div>
+  <div><b>資料在你身上</b>不用帳號，聽懂、說出來都在手機裡完成。</div>
+</div>
+
+<h2>怎麼用，三張圖看懂</h2>
+<ol class="use3">
+  <li><img src="manual/img/talk-1-press.png" width="780" height="1688" loading="lazy" alt="溝通頁，紅框圈住大大的「說話」按鈕">
+    <p><b>說</b>按「說話」，照平常的方式說一句。</p></li>
+  <li><img src="manual/img/talk-2-pick.png" width="780" height="1688" loading="lazy" alt="App 列出猜到的句子，紅框圈住第一句">
+    <p><b>選</b>App 猜你想說的，選對的那一句。</p></li>
+  <li><img src="manual/img/talk-3-said.png" width="780" height="1688" loading="lazy" alt="大字顯示選好的句子">
+    <p><b>說出來</b>用清楚的聲音說出來，也用大字給對方看。</p></li>
+</ol>
+<p class="mut">平板也一樣，字和按鈕更大，分類全部列在上面。<a href="manual/">說明書</a>可以切換看手機或平板的圖。</p>
+<p><a class="btn" href="manual/">看完整的圖解說明書</a></p>
+
+<h2>想知道什麼？</h2>
+<div class="go" id="go"></div>
+</section>
+
+<section class="page" id="manual" data-blurb="一步一張圖，紅框是要按的地方" data-title="怎麼用（說明書）">
+<h2>怎麼用（說明書）</h2>
+<p>圖解說明書：一步一張圖，紅框是要按的地方，可以切換看手機或平板的圖，也可以印出來。</p>
+<p><a class="btn" href="manual/">打開圖解說明書</a></p>
+<ol class="use3">
+  <li><img src="manual/img/shop-2-pick.png" width="780" height="1688" loading="lazy" alt="選「買東西」分類"><p><b>例子：去買東西</b>按「分類」，選「買東西」。</p></li>
+  <li><img src="manual/img/shop-3-phrase.png" width="780" height="1688" loading="lazy" alt="紅框圈住「這樣多少」"><p><b>按句子</b>按「這樣多少」，不用說話。</p></li>
+  <li><img src="manual/img/shop-4-said.png" width="780" height="1688" loading="lazy" alt="大字顯示「這樣多少」"><p><b>給店員看</b>說出來了，也可以拿給店員看。</p></li>
+</ol>
+<h2>主要的功能</h2>
+<ol>
+    <li><b>溝通</b>：按「說話」說一句，或按分類裡的句子。按錯了隨時可以取消。</li>
+    <li><b>上課</b>：在「阿福」（學生）那一頁，照畫面念句子給學生聽。第一堂課大約 10 分鐘。之後每天念幾句，它會越來越懂你。</li>
+    <li><b>一直聽我叫</b>：打開以後，螢幕黑了也聽得到你叫它（例如「阿福你好」「快來幫我」），不用伸手按。</li>
+    <li><b>介紹我自己</b>：在「設定 → 我的資料」寫名字、住哪裡、興趣、LINE ID，App 會幫你組成一段自我介紹，一按就說出來。</li>
+    <li><b>自己加句子和分類</b>：每個分類的最後一格「＋ 加句子、改分類」，可以加自己常說的話，也可以開新的分類。</li>
+    <li><b>對話紀錄</b>：可以把聊天錄下來，事後標出哪些是你說的，拿來教學生。（錄到別人的聲音時，請先得到對方同意。）</li>
+  </ol>
+  <p class="mut">按鈕都做得很大，只需要「按一下」，不用長按、滑動或拖拉；手抖連按會自動忽略。刪除或停止同步這種重要的事，都會問兩次。</p>
+</section>
+
+<section class="page" id="family" data-blurb="陪第一堂課、幫忙打字、幫忙備份" data-title="家人、照顧者怎麼幫忙">
+<h2>家人、照顧者怎麼幫忙</h2>
+<ul>
+    <li><b>陪第一堂課</b>：幫忙按「下一句」，讓使用者專心說。不用替他說，也不用糾正，照他平常的說法就好。</li>
+    <li><b>幫忙打字</b>：使用者想加新句子時，幫忙在「＋ 加句子」打字。</li>
+    <li><b>聽他說完</b>：App 需要一點時間聽懂，請給使用者時間，等 App 說出來。</li>
+    <li><b>幫忙備份</b>：在「設定 → 把資料存出去」，把資料鎖起來放到 Google 雲端硬碟。換手機或手機壞了，資料都拿得回來。請把畫面上的「同步碼」抄在紙上收好。</li>
+    <li><b>好幾台一起用</b>：手機和平板都裝好，選同一個雲端檔案，錄音、句子和學生學到的會自己變成一樣。</li>
+  </ul>
+</section>
+
+<section class="page" id="download" data-blurb="手機、平板同一個安裝檔，以及第一次使用的步驟" data-title="下載安裝">
+<h2>下載安裝</h2>
+<p>目前的版本：<b id="ver">0.13.4</b>。<b>手機和平板用同一個安裝檔</b>（Android 8 以上，64 位元）。</p>
+  <a class="dl" id="apk" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/download/v0.13.4/voicebank-talk-0.13.4-arm64.apk">直接下載安裝檔（手機、平板都用這個）</a>
+  <p class="mut">檔案約 830 MB（裡面有語音辨識和合成，所以平常不用網路），建議用 Wi-Fi 下載。</p>
+  <a class="dl alt" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/latest">到發布頁（GitHub）</a>
+  <p class="mut">發布頁是放每一版安裝檔的地方，可以看每一版改了什麼、下載以前的版本、核對檔案。在那裡往下找「Assets」，點 <b>voicebank-talk-…-arm64.apk</b> 就是同一個安裝檔。</p>
+  <ol>
+    <li>按上面的「直接下載安裝檔」，等它下載完（手機上方會出現下載完成的通知）。</li>
+    <li>下載完成後，點下載好的檔案。</li>
+    <li>手機問「是否允許安裝不明來源的應用程式」時，按「設定」，打開「允許」，再按返回。</li>
+    <li>按「安裝」。</li>
+  </ol>
+  <p class="mut">有新版時，App 會提醒你；到「設定」最下面按「下載新版」，照上面的步驟再裝一次，資料都會留著。</p>
+<h2 id="start">第一次使用</h2>
+<ol>
+    <li>安裝後打開，輸入計畫給你的密碼（只要輸入一次）。</li>
+    <li>允許使用麥克風。</li>
+    <li>回答幾個簡單的問題（名字、喜歡別人怎麼叫你），選一個聲音。</li>
+    <li>按「開始」上第一堂課，或按「先自己看看」直接用。</li>
+  </ol>
+  <p class="mut">已經在別台用過、把資料存出去了？第一個畫面按「把資料拿回來」。</p>
+<h2 id="changelog">版本紀錄</h2>
+<h3>0.13.4（2026-12-22）</h3><ul><li>學習紀錄按了馬上打開（以前要等很久）。</li><li>手機上不用橫滑：分類、篩選放不下就換行。</li><li>每個分類最後一格「＋ 加句子、改分類」：可以自己開分類、改名字、改句子。</li></ul>
+  <h3>0.13.3（2026-12-22）</h3><ul><li>第一個公開版本。App 會自己看有沒有新版並提醒。</li><li>對話紀錄也會同步；離開 App 時自動上傳。</li><li>學習紀錄有進步圖；我的資料可以寫興趣和 LINE ID。</li><li>刪除全部資料、不再同步、刪除對話紀錄，都要確認兩次。</li></ul>
+</section>
+
+<section class="page" id="what" data-blurb="它能做什麼、和一般的溝通板有什麼不同" data-title="這是什麼">
+<h2>這是什麼</h2>
+<p>每個人說話的方式都不一樣。「VoiceBank 溝通」會慢慢學會聽懂<b>你</b>說話的方式，再用清楚的聲音幫你說出來，讓第一次見面的人也聽得懂你。</p>
   <ul>
     <li><b>說話</b>：按「說話」，照你平常的方式說。App 猜你想說的句子，你選對的那一句，它就大聲說出來。</li>
     <li><b>不用說也可以</b>：常用的句子已經分好類（緊急、需要、身體、吃喝、買東西、出門……），按一下就說出來；也可以打字。</li>
@@ -46,91 +294,27 @@
   <p class="mut">平板：一樣的操作，字和按鈕更大，分類全部列在上面。</p>
 </section>
 
-<section id="manual">
-  <h2>說明書（圖解）</h2>
-  <p>一步一張圖，紅框是要按的地方。包含：第一次打開、說一句話、去買東西、需要幫忙、加自己常說的話、介紹我自己、教學生、存到雲端。</p>
-  <figure class="shots"><img src="manual/img/shop-2-pick.png" alt="選「買東西」分類"><img src="manual/img/shop-3-phrase.png" alt="按「這樣多少」"><img src="manual/img/shop-4-said.png" alt="大字說出「這樣多少」"></figure>
-  <a class="dl" href="manual/">打開說明書</a>
-  <p class="mut">想印出來：打開說明書後，用瀏覽器的「列印」。</p>
-</section>
-
-<section id="how">
-  <h2>怎麼用</h2>
-  <ol>
-    <li><b>溝通</b>：按「說話」說一句，或按分類裡的句子。按錯了隨時可以取消。</li>
-    <li><b>上課</b>：在「阿福」（學生）那一頁，照畫面念句子給學生聽。第一堂課大約 10 分鐘。之後每天念幾句，它會越來越懂你。</li>
-    <li><b>一直聽我叫</b>：打開以後，螢幕黑了也聽得到你叫它（例如「阿福你好」「快來幫我」），不用伸手按。</li>
-    <li><b>介紹我自己</b>：在「設定 → 我的資料」寫名字、住哪裡、興趣、LINE ID，App 會幫你組成一段自我介紹，一按就說出來。</li>
-    <li><b>自己加句子和分類</b>：每個分類的最後一格「＋ 加句子、改分類」，可以加自己常說的話，也可以開新的分類。</li>
-    <li><b>對話紀錄</b>：可以把聊天錄下來，事後標出哪些是你說的，拿來教學生。（錄到別人的聲音時，請先得到對方同意。）</li>
-  </ol>
-  <p class="mut">按鈕都做得很大，只需要「按一下」，不用長按、滑動或拖拉；手抖連按會自動忽略。刪除或停止同步這種重要的事，都會問兩次。</p>
-</section>
-
-<section id="family">
-  <h2>家人、照顧者可以怎麼幫忙</h2>
-  <ul>
-    <li><b>陪第一堂課</b>：幫忙按「下一句」，讓使用者專心說。不用替他說，也不用糾正，照他平常的說法就好。</li>
-    <li><b>幫忙打字</b>：使用者想加新句子時，幫忙在「＋ 加句子」打字。</li>
-    <li><b>聽他說完</b>：App 需要一點時間聽懂，請給使用者時間，等 App 說出來。</li>
-    <li><b>幫忙備份</b>：在「設定 → 把資料存出去」，把資料鎖起來放到 Google 雲端硬碟。換手機或手機壞了，資料都拿得回來。請把畫面上的「同步碼」抄在紙上收好。</li>
-    <li><b>好幾台一起用</b>：手機和平板都裝好，選同一個雲端檔案，錄音、句子和學生學到的會自己變成一樣。</li>
-  </ul>
-</section>
-
-<section id="start">
-  <h2>第一次使用</h2>
-  <ol>
-    <li>安裝後打開，輸入計畫給你的密碼（只要輸入一次）。</li>
-    <li>允許使用麥克風。</li>
-    <li>回答幾個簡單的問題（名字、喜歡別人怎麼叫你），選一個聲音。</li>
-    <li>按「開始」上第一堂課，或按「先自己看看」直接用。</li>
-  </ol>
-  <p class="mut">已經在別台用過、把資料存出去了？第一個畫面按「把資料拿回來」。</p>
-</section>
-
-<section id="get">
-  <h2>下載安裝</h2>
-  <p>目前的版本：<b id="ver">0.13.4</b>。<b>手機和平板用同一個安裝檔</b>（Android 8 以上，64 位元）。</p>
-  <a class="dl" id="apk" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/download/v0.13.4/voicebank-talk-0.13.4-arm64.apk">直接下載安裝檔（手機、平板都用這個）</a>
-  <p class="mut">檔案約 830 MB（裡面有語音辨識和合成，所以平常不用網路），建議用 Wi-Fi 下載。</p>
-  <a class="dl alt" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/latest">到發布頁（GitHub）</a>
-  <p class="mut">發布頁是放每一版安裝檔的地方，可以看每一版改了什麼、下載以前的版本、核對檔案。在那裡往下找「Assets」，點 <b>voicebank-talk-…-arm64.apk</b> 就是同一個安裝檔。</p>
-  <ol>
-    <li>按上面的「直接下載安裝檔」，等它下載完（手機上方會出現下載完成的通知）。</li>
-    <li>下載完成後，點下載好的檔案。</li>
-    <li>手機問「是否允許安裝不明來源的應用程式」時，按「設定」，打開「允許」，再按返回。</li>
-    <li>按「安裝」。</li>
-  </ol>
-  <p class="mut">有新版時，App 會提醒你；到「設定」最下面按「下載新版」，照上面的步驟再裝一次，資料都會留著。</p>
-</section>
-
-<section id="privacy">
-  <h2>你的資料</h2>
-  <ul>
+<section class="page" id="privacy" data-blurb="錄音只在你的裝置裡，雲端備份要同步碼才打得開" data-title="你的資料與安全">
+<h2>你的資料與安全</h2>
+<ul>
     <li>錄音、句子、對話紀錄，都只存在你的裝置裡。不用帳號，我們拿不到。</li>
     <li>聽懂你、說出來，都在手機裡完成，不需要網路。App 只會連網路看「有沒有新版」，只讀版本號，什麼都不送出去。</li>
     <li>存到雲端的資料會先鎖起來，要有你的同步碼才打得開，連我們也打不開。</li>
   </ul>
 </section>
 
-<section id="faq">
-  <h2>常見問題</h2>
-  <h3>要網路嗎？</h3><p>平常不用。只有下載安裝、檢查新版、同步到雲端時才需要。</p>
+<section class="page" id="faq" data-blurb="要網路嗎？iPhone 可以嗎？常聽錯怎麼辦？" data-title="常見問題">
+<h2>常見問題</h2>
+<h3>要網路嗎？</h3><p>平常不用。只有下載安裝、檢查新版、同步到雲端時才需要。</p>
   <h3>iPhone 可以用嗎？</h3><p>目前只有 Android 版。</p>
   <h3>剛開始常聽錯怎麼辦？</h3><p>這是正常的。多上幾堂課、平常選對的句子，學生就會越來越懂你。聽錯時按「都不是，選字」或「打字」改正，它也會學。</p>
   <h3>忘記同步碼了？</h3><p>在任何一台還在同步的裝置，到「設定」按「看同步碼」。</p>
   <h3>可以給醫生、治療師看嗎？</h3><p>可以。這個 App 是溝通輔具，不是醫療器材，不做診斷。</p>
   <h3>App 打不開或有問題？</h3><p>請看下面的<a href="#contact">聯絡</a>，告訴我們發生了什麼、在哪一個畫面。</p>
 </section>
-<section id="changelog">
-  <h2>版本紀錄</h2>
-  <h3>0.13.4（2026-12-22）</h3><ul><li>學習紀錄按了馬上打開（以前要等很久）。</li><li>手機上不用橫滑：分類、篩選放不下就換行。</li><li>每個分類最後一格「＋ 加句子、改分類」：可以自己開分類、改名字、改句子。</li></ul>
-  <h3>0.13.3（2026-12-22）</h3><ul><li>第一個公開版本。App 會自己看有沒有新版並提醒。</li><li>對話紀錄也會同步；離開 App 時自動上傳。</li><li>學習紀錄有進步圖；我的資料可以寫興趣和 LINE ID。</li><li>刪除全部資料、不再同步、刪除對話紀錄，都要確認兩次。</li></ul>
-</section>
 
-<section id="team">
-  <h2>計畫與團隊</h2>
+<section class="page" id="team" data-blurb="國科會補助研究計畫，國立臺北大學研發" data-title="計畫與團隊">
+<h2>計畫與團隊</h2>
   <p>「VoiceBank 溝通」是<b>國家科學及技術委員會（國科會）補助研究計畫</b>「中文語音評估輔助系統建構初探」（115 年度，執行期間 2026/08/01～2027/07/31）的研發成果之一，由國立臺北大學通訊工程學系 SMSPL 實驗室執行。</p>
   <ul>
     <li>執行單位：國立臺北大學 通訊工程學系 SMSPL 實驗室</li>
@@ -140,25 +324,29 @@
   <p class="mut">語音辨識與語音合成都由實驗室自行研發，在手機裡完成，不把聲音送到網路上。</p>
 </section>
 
-<section id="status">
-  <h2>現況與聲明</h2>
+<section class="page" id="status" data-blurb="目前做到哪裡、使用前要知道的事、網站更新紀錄" data-title="現況與聲明">
+<h2>現況與聲明</h2>
   <ul>
     <li>目前是試用版，還在依使用者和家人的回饋持續改進。</li>
     <li>這是輔助溝通的工具，<b>不是醫療器材</b>，不做診斷，也不能取代照護。</li>
   </ul>
-  <h3>網站更新紀錄</h3>
-  <ul><li>2026-12-22：加上平板的圖、直接下載安裝檔的按鈕、國科會計畫與聯絡方式。</li><li>2026-12-22：網站上線；加上圖解說明書、使用例子、家人怎麼幫忙、常見問題與版本紀錄。</li></ul>
+  <h2 id="sitelog">網站更新紀錄</h2>
+  <ul><li>2026-12-22：網站改成一次看一頁、上方 ☰ 清單、上一頁／下一頁，和 CRCL-Bell 網站同一套排版。</li><li>2026-12-22：加上平板的圖、直接下載安裝檔的按鈕、國科會計畫與聯絡方式。</li><li>2026-12-22：網站上線；加上圖解說明書、使用例子、家人怎麼幫忙、常見問題與版本紀錄。</li></ul>
 </section>
 
-<section id="contact">
-  <h2>聯絡</h2>
+<section class="page" id="contact" data-blurb="想試用、App 有問題、想合作，都歡迎來信" data-title="聯絡">
+<h2>聯絡</h2>
   <ul>
     <li><b>想試用、想了解適不適合</b>：歡迎來信 <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a>，告訴我們使用的人平常怎麼溝通、用手機還是平板。試用要先拿到密碼。</li>
     <li><b>App 有問題、用起來不順</b>：來信告訴我們 App 的版本（在「設定」最下面）、在哪一個畫面、發生了什麼，能附上截圖更好。<b>請不要寄錄音或同步碼。</b></li>
     <li><b>合作與研究</b>：江振宇 副教授，國立臺北大學通訊工程學系 — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
   </ul>
 </section>
+
+</div>
+<footer><div class="fcols" id="fnav"></div><span id="ftext">國科會補助研究計畫 · 國立臺北大學通訊工程學系 SMSPL 實驗室 · 安裝檔與發布說明在 <a href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases">GitHub</a></span>
+<p class="rev" id="rev"><span class="rev-zh">網站最後更新：<time datetime="2026-12-22">2026 年 12 月 22 日</time> · 最新版本 <a href="#changelog">0.13.4</a> · <a href="#sitelog">網站更新紀錄</a></span></p></footer>
 </main>
-<footer>國科會補助研究計畫・國立臺北大學 通訊工程學系 SMSPL 實驗室　·　網站最後更新 2026-12-22</footer>
+<script src="site.js"></script>
 </body>
 </html>
