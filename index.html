@@ -16,7 +16,9 @@
   h1 { margin:0; font-size:1.8rem; } header p { margin:.4em 0 0; opacity:.92; }
   main { padding:8px 16px 48px; }
   section { background:#fff; border:2px solid var(--line); border-radius:16px; padding:6px 20px 16px; margin:18px 0; }
-  h2 { font-size:1.3rem; margin:.8em 0 .3em; }
+  h2 { font-size:1.3rem; margin:.8em 0 .3em; } h3 { font-size:1.05rem; margin:1em 0 .1em; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; } .toc a { background:#fff; border:2px solid var(--line); border-radius:999px; padding:4px 14px; color:var(--ac); text-decoration:none; font-size:.95rem; }
+  .shots { display:flex; gap:10px; margin:12px 0 4px; overflow:hidden; } .shots img { flex:1 1 0; min-width:0; border:2px solid var(--line); border-radius:12px; }
   .dl { display:block; text-align:center; background:var(--ac); color:#fff; text-decoration:none; font-weight:700; font-size:1.25rem; border-radius:14px; padding:18px; margin:14px 0 6px; }
   .mut { color:var(--mut); font-size:.92em; } code { word-break:break-all; font-size:.85em; }
   ol li, ul li { margin:.3em 0; }
@@ -26,35 +28,121 @@
 <body>
 <header><div class="in"><h1>VoiceBank 溝通</h1><p>你說話，它學會聽懂你，再用清楚的聲音幫你說出來。越用越懂你。</p></div></header>
 <main>
-<section>
-  <h2>下載</h2>
-  <p>目前的版本：<b id="ver">0.13.3</b>。Android 手機、平板（Android 8 以上，64 位元）。</p>
-  <a class="dl" id="get" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/latest">到下載頁</a>
-  <p class="mut">在下載頁點 <b>voicebank-talk-…-arm64.apk</b>。檔案約 830 MB（裡面有語音辨識和合成的模型，所以不用連網路），建議用 Wi-Fi 下載。</p>
+<nav class="toc" aria-label="目錄"><a href="#what">這是什麼</a><a href="manual/">說明書（圖解）</a><a href="#how">怎麼用</a><a href="#family">家人怎麼幫忙</a><a href="#start">第一次使用</a><a href="#get">下載安裝</a><a href="#privacy">你的資料</a><a href="#faq">常見問題</a><a href="#changelog">版本紀錄</a><a href="#team">計畫與團隊</a><a href="#status">現況與聲明</a><a href="#contact">聯絡</a></nav>
+
+<section id="what">
+  <h2>這是什麼</h2>
+  <p>每個人說話的方式都不一樣。「VoiceBank 溝通」會慢慢學會聽懂<b>你</b>說話的方式，再用清楚的聲音幫你說出來，讓第一次見面的人也聽得懂你。</p>
+  <ul>
+    <li><b>說話</b>：按「說話」，照你平常的方式說。App 猜你想說的句子，你選對的那一句，它就大聲說出來。</li>
+    <li><b>不用說也可以</b>：常用的句子已經分好類（緊急、需要、身體、吃喝、買東西、出門……），按一下就說出來；也可以打字。</li>
+    <li><b>越用越懂你</b>：App 裡有一位「學生」（你可以幫它取名字），你是它的老師。你教它聽懂你的聲音，它會自己複習，越來越準。</li>
+    <li><b>選你喜歡的聲音</b>：有很多種聲音可以選，男生、女生、高音、低音都有。</li>
+  </ul>
+  <figure class="shots"><img src="manual/img/talk-1-press.png" alt="溝通頁：上面是分類，中間是常用句子，下面是大大的「說話」按鈕"><img src="manual/img/talk-2-pick.png" alt="說完以後，App 列出猜到的句子讓你選"><img src="manual/img/talk-3-said.png" alt="選好的句子用大字顯示，同時說出來"></figure>
+  <p class="mut">① 按「說話」說一句。② 選你想說的。③ 大聲說出來、大字給對方看。紅框是要按的地方。</p>
 </section>
-<section>
-  <h2>安裝</h2>
+
+<section id="manual">
+  <h2>說明書（圖解）</h2>
+  <p>一步一張圖，紅框是要按的地方。包含：第一次打開、說一句話、去買東西、需要幫忙、加自己常說的話、介紹我自己、教學生、存到雲端。</p>
+  <figure class="shots"><img src="manual/img/shop-2-pick.png" alt="選「買東西」分類"><img src="manual/img/shop-3-phrase.png" alt="按「這樣多少」"><img src="manual/img/shop-4-said.png" alt="大字說出「這樣多少」"></figure>
+  <a class="dl" href="manual/">打開說明書</a>
+  <p class="mut">想印出來：打開說明書後，用瀏覽器的「列印」。</p>
+</section>
+
+<section id="how">
+  <h2>怎麼用</h2>
   <ol>
+    <li><b>溝通</b>：按「說話」說一句，或按分類裡的句子。按錯了隨時可以取消。</li>
+    <li><b>上課</b>：在「阿福」（學生）那一頁，照畫面念句子給學生聽。第一堂課大約 10 分鐘。之後每天念幾句，它會越來越懂你。</li>
+    <li><b>一直聽我叫</b>：打開以後，螢幕黑了也聽得到你叫它（例如「阿福你好」「快來幫我」），不用伸手按。</li>
+    <li><b>介紹我自己</b>：在「設定 → 我的資料」寫名字、住哪裡、興趣、LINE ID，App 會幫你組成一段自我介紹，一按就說出來。</li>
+    <li><b>自己加句子和分類</b>：每個分類的最後一格「＋ 加句子、改分類」，可以加自己常說的話，也可以開新的分類。</li>
+    <li><b>對話紀錄</b>：可以把聊天錄下來，事後標出哪些是你說的，拿來教學生。（錄到別人的聲音時，請先得到對方同意。）</li>
+  </ol>
+  <p class="mut">按鈕都做得很大，只需要「按一下」，不用長按、滑動或拖拉；手抖連按會自動忽略。刪除或停止同步這種重要的事，都會問兩次。</p>
+</section>
+
+<section id="family">
+  <h2>家人、照顧者可以怎麼幫忙</h2>
+  <ul>
+    <li><b>陪第一堂課</b>：幫忙按「下一句」，讓使用者專心說。不用替他說，也不用糾正，照他平常的說法就好。</li>
+    <li><b>幫忙打字</b>：使用者想加新句子時，幫忙在「＋ 加句子」打字。</li>
+    <li><b>聽他說完</b>：App 需要一點時間聽懂，請給使用者時間，等 App 說出來。</li>
+    <li><b>幫忙備份</b>：在「設定 → 把資料存出去」，把資料鎖起來放到 Google 雲端硬碟。換手機或手機壞了，資料都拿得回來。請把畫面上的「同步碼」抄在紙上收好。</li>
+    <li><b>好幾台一起用</b>：手機和平板都裝好，選同一個雲端檔案，錄音、句子和學生學到的會自己變成一樣。</li>
+  </ul>
+</section>
+
+<section id="start">
+  <h2>第一次使用</h2>
+  <ol>
+    <li>安裝後打開，輸入計畫給你的密碼（只要輸入一次）。</li>
+    <li>允許使用麥克風。</li>
+    <li>回答幾個簡單的問題（名字、喜歡別人怎麼叫你），選一個聲音。</li>
+    <li>按「開始」上第一堂課，或按「先自己看看」直接用。</li>
+  </ol>
+  <p class="mut">已經在別台用過、把資料存出去了？第一個畫面按「把資料拿回來」。</p>
+</section>
+
+<section id="get">
+  <h2>下載安裝</h2>
+  <p>目前的版本：<b id="ver">0.13.4</b>。Android 手機、平板（Android 8 以上，64 位元）。</p>
+  <a class="dl" href="https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/latest">到下載頁</a>
+  <ol>
+    <li>在下載頁點 <b>voicebank-talk-…-arm64.apk</b>。檔案約 830 MB（裡面有語音辨識和合成，所以平常不用網路），建議用 Wi-Fi 下載。</li>
     <li>下載完成後，點下載好的檔案。</li>
     <li>手機問「是否允許安裝不明來源的應用程式」時，按「設定」，打開「允許」，再按返回。</li>
-    <li>按「安裝」。第一次打開時，請輸入我們給你的密碼。</li>
+    <li>按「安裝」。</li>
   </ol>
-  <p class="mut">已經裝過的人：直接裝新的就會更新，資料都會留著。App 有新版時，會在 App 裡提醒你。</p>
+  <p class="mut">有新版時，App 會提醒你；到「設定」最下面按「下載新版」，照上面的步驟再裝一次，資料都會留著。</p>
 </section>
-<section>
+
+<section id="privacy">
   <h2>你的資料</h2>
   <ul>
     <li>錄音、句子、對話紀錄，都只存在你的裝置裡。不用帳號，我們拿不到。</li>
-    <li>App 只會連一次網路去看「有沒有新版」，只讀版本號，什麼都不送出去。</li>
-    <li>要換手機或好幾台一起用時，可以把資料鎖起來放到你自己的雲端硬碟；要有你的同步碼才打得開。</li>
-    <li>對話紀錄裡有別人的聲音。要同步或給別人看之前，請先得到對方同意。</li>
+    <li>聽懂你、說出來，都在手機裡完成，不需要網路。App 只會連網路看「有沒有新版」，只讀版本號，什麼都不送出去。</li>
+    <li>存到雲端的資料會先鎖起來，要有你的同步碼才打得開，連我們也打不開。</li>
   </ul>
 </section>
-<section>
-  <h2>核對下載的檔案（進階）</h2>
-  <p class="mut">下載頁上每個安裝檔都附有 <code>.sha256</code>。安裝檔的簽章憑證 SHA-256 指紋是：<br><code>59:22:1F:C9:03:A5:77:0C:F6:BA:D0:FE:41:49:97:9A:72:86:A8:AA:F1:02:47:9D:11:46:20:35:D5:39:32:41</code></p>
+
+<section id="faq">
+  <h2>常見問題</h2>
+  <h3>要網路嗎？</h3><p>平常不用。只有下載安裝、檢查新版、同步到雲端時才需要。</p>
+  <h3>iPhone 可以用嗎？</h3><p>目前只有 Android 版。</p>
+  <h3>剛開始常聽錯怎麼辦？</h3><p>這是正常的。多上幾堂課、平常選對的句子，學生就會越來越懂你。聽錯時按「都不是，選字」或「打字」改正，它也會學。</p>
+  <h3>忘記同步碼了？</h3><p>在任何一台還在同步的裝置，到「設定」按「看同步碼」。</p>
+  <h3>可以給醫生、治療師看嗎？</h3><p>可以。這個 App 是溝通輔具，不是醫療器材，不做診斷。</p>
+  <h3>App 打不開或有問題？</h3><p>請聯絡給你密碼的計畫人員，告訴他們發生了什麼、在哪一個畫面。</p>
+</section>
+<section id="changelog">
+  <h2>版本紀錄</h2>
+  <h3>0.13.4（2026-12-22）</h3><ul><li>學習紀錄按了馬上打開（以前要等很久）。</li><li>手機上不用橫滑：分類、篩選放不下就換行。</li><li>每個分類最後一格「＋ 加句子、改分類」：可以自己開分類、改名字、改句子。</li></ul>
+  <h3>0.13.3（2026-12-22）</h3><ul><li>第一個公開版本。App 會自己看有沒有新版並提醒。</li><li>對話紀錄也會同步；離開 App 時自動上傳。</li><li>學習紀錄有進步圖；我的資料可以寫興趣和 LINE ID。</li><li>刪除全部資料、不再同步、刪除對話紀錄，都要確認兩次。</li></ul>
+</section>
+
+<section id="team">
+  <h2>計畫與團隊</h2>
+  <p>國立臺北大學 通訊工程學系 SMSPL 實驗室 VoiceBank 計畫研發。語音辨識與合成都在手機裡完成。</p>
+</section>
+
+<section id="status">
+  <h2>現況與聲明</h2>
+  <ul>
+    <li>目前是試用版，還在依使用者和家人的回饋持續改進。</li>
+    <li>這是輔助溝通的工具，<b>不是醫療器材</b>，不做診斷，也不能取代照護。</li>
+  </ul>
+  <h3>網站更新紀錄</h3>
+  <ul><li>2026-12-22：網站上線；加上圖解說明書、使用例子、家人怎麼幫忙、常見問題與版本紀錄。</li></ul>
+</section>
+
+<section id="contact">
+  <h2>聯絡</h2>
+  <p>想試用、有問題，或 App 用起來不順：請聯絡給你密碼的計畫人員，告訴他們發生了什麼、在哪一個畫面。</p>
 </section>
 </main>
-<footer>國立臺北大學　VoiceBank 計畫</footer>
+<footer>國立臺北大學 通訊工程學系 SMSPL 實驗室　VoiceBank 計畫　·　網站最後更新 2026-12-22</footer>
 </body>
 </html>
