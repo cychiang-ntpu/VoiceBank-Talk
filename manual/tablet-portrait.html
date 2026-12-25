@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>說明書（平板版（直放））｜VoiceBank 溝通</title>
+<style>
+  /* 和說明書網頁版同一套：上方導覽列、☰ 清單、一次看一頁、上一頁／下一頁 */
+  :root { --bg: #ffffff; --panel: #ffffff; --fg: #1a1a1a; --muted: #5b6470; --line: #d5dbe2;
+          --accent: #0b5cab; --on-accent: #ffffff; --accent-bg: #e8f1fb; --warn-bg: #fff6e0; --warn: #9a6700;
+          --w: 760px; --side: 300px; --barh: 57px; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 74px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; padding-top: var(--barh); background: var(--bg); color: var(--fg); overflow-wrap: break-word;
+         font: 17px/1.75 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  @media (min-width: 1000px) { body { font-size: 18px; } }
+
+  #bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff;
+         box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  #bar .in { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; }
+  #bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16);
+                color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+  #bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden;
+                text-overflow: ellipsis; color: #fff; text-decoration: none; }
+  #bar .count { flex: none; font-size: .82rem; opacity: .9; }
+  @media (max-width: 520px) { #bar .count { display: none; } }
+  #bar select { flex: none; font: inherit; font-size: .9rem; height: 40px; max-width: 34vw; padding: 0 6px; border-radius: 8px;
+                border: 1px solid rgba(255,255,255,.5); background: #fff; color: var(--fg); }
+  #bar label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #prog { height: 3px; background: rgba(255,255,255,.3); }
+  #prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+  #menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+  #menu.open { display: block; }
+  #menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 360px); background: #fff; overflow-y: auto;
+                 padding: 14px 12px 30px; }
+  #menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 10px; }
+  #menu .grp { font-size: .8rem; color: var(--muted); padding: 14px 8px 4px; letter-spacing: .05em; }
+  #menu a { display: flex; gap: 12px; align-items: center; padding: 11px 8px; border-radius: 10px; color: var(--fg);
+            text-decoration: none; font-size: 1.03rem; line-height: 1.4; }
+  #menu a.on { background: var(--accent-bg); font-weight: 700; }
+  #menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff;
+               font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+  #menu a.home .n { background: var(--muted); }
+  #menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+  #menu a.sub::before { content: "↳"; color: var(--muted); margin-right: -4px; }
+
+  main { max-width: var(--w); margin: 0 auto;
+         padding: 14px max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+  @media (min-width: 1000px) {   /* 寬螢幕：清單固定在左邊 */
+    body #bar button { display: none; }
+    body #menu { display: block; inset: var(--barh) auto 0 0; width: var(--side); background: none; z-index: 5;
+                    border-right: 1px solid var(--line); }
+    body #menu .sheet { width: 100%; }
+    body #bar .in { padding-left: 20px; }
+    body main { margin-left: calc(var(--side) + max(24px, (100vw - var(--side) - var(--w)) / 2)); margin-right: 24px; }
+  }
+
+  section.page { display: none; }
+  section.page.on { display: block; }
+  h1 { font-size: clamp(1.55rem, 4.4vw + .55rem, 2.3rem); line-height: 1.3; margin: 18px 0 14px; text-wrap: balance; }
+  h1 .nb { display: inline-block; }
+  h2 { font-size: clamp(1.4rem, 1.6vw + 1.1rem, 1.75rem); line-height: 1.35; margin: 14px 0 14px; padding-bottom: 10px;
+       border-bottom: 3px solid var(--accent); text-wrap: balance; }
+  #home h2, #page-i18n h2 { font-size: 1.35rem; margin-top: 40px; padding: 26px 0 0; border: 0; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.12rem; line-height: 1.4; margin: 30px 0 8px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  .card h3 { border: 0; padding: 0; margin-top: 0; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, select:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+  img { max-width: 100%; height: auto; }
+
+  .lead { font-size: 1.2rem; line-height: 1.6; margin: 0 0 12px; font-weight: 600; }
+  .hero { display: grid; gap: 18px; align-items: center; }
+  .hero figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+  .hero img { display: block; width: 100%; border-radius: 8px; }
+  .hero figcaption { font-size: .88rem; line-height: 1.5; color: var(--muted); padding: 6px 4px 2px; }
+  @media (min-width: 700px) { .hero { grid-template-columns: 1fr 320px; gap: 26px; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px;
+         border-radius: 10px; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600;
+         text-align: center; line-height: 1.35; }
+  .btn:hover, .linkcard:hover { filter: brightness(1.1); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .cta { display: grid; gap: 10px; margin: 20px 0 6px; }
+  @media (min-width: 620px) { .cta { grid-template-columns: repeat(3, 1fr); } }
+  .links { display: grid; gap: 12px; margin: 16px 0 18px; }
+  @media (min-width: 620px) { .links { grid-template-columns: 1fr 1fr; } }
+  .linkcard { display: block; padding: 16px 18px; border-radius: 14px; background: var(--accent); color: var(--on-accent);
+              text-decoration: none; line-height: 1.5; }
+  .linkcard b { display: block; font-size: 1.2rem; }
+  .linkcard span { font-size: .95rem; opacity: .92; }
+  .tiles { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0; }
+  @media (min-width: 620px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .tiles li { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+  .tiles li strong { display: block; margin-bottom: 2px; }
+
+  .feats { display: grid; gap: 10px; margin: 22px 0 0; }
+  .feats div { padding: 14px 16px; background: var(--accent-bg); border-radius: 12px; line-height: 1.6; }
+  .feats b { display: block; font-size: 1.08rem; }
+  .use3 { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 12px; counter-reset: u; }
+  .use3 li { position: relative; margin: 0; padding: 54px 10px 10px; border: 1px solid var(--line); border-radius: 14px; counter-increment: u; }
+  .use3 li::before { content: counter(u); position: absolute; left: 10px; top: 10px; width: 36px; height: 36px; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .use3 img { display: block; width: 100%; aspect-ratio: 1200 / 760; object-fit: contain; border-radius: 8px; }
+  .use3 p { margin: 8px 4px 2px; font-size: .97rem; line-height: 1.55; }
+  .use3 b { display: block; font-size: 1.1rem; }
+  @media (min-width: 760px) { .use3 { grid-template-columns: repeat(3, 1fr); } }
+  .go { display: grid; gap: 10px; }
+  .tile { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--fg); }
+  .tile:hover { border-color: var(--accent); background: var(--accent-bg); }
+  .tile b { display: block; color: var(--accent); font-size: 1.1rem; }
+  .tile b::after { content: " ›"; }
+  .tile span { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+  .fcols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 18px; }
+  .fcols b { display: block; color: var(--fg); margin-bottom: 2px; }
+  .fcols a { display: block; padding: 6px 0; text-decoration: none; }
+  @media (min-width: 620px) { .feats, .fcols { grid-template-columns: repeat(3, 1fr); } .go { grid-template-columns: 1fr 1fr; } }
+  figure.photo { margin: 16px auto; max-width: 440px; }
+  figure.photo img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+  figure.photo.wide { max-width: 560px; }
+  figure.photo figcaption { font-size: .9rem; line-height: 1.5; color: var(--muted); padding: 6px 2px 0; }
+  .download { background: var(--accent-bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0; }
+  .download .ver { font-family: ui-monospace, Consolas, monospace; color: var(--muted); font-size: .92rem; }
+  .download .btn { margin: 0 8px 8px 0; }
+  .note { background: var(--warn-bg); border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 16px 0; background: var(--accent-bg); }
+  .steps li { margin-bottom: 10px; padding-left: 2px; }
+
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { width: 9em; color: var(--muted); font-weight: 600; }
+  table.log th { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; font-size: .92rem; }
+  @media (max-width: 620px) {   /* 手機：表格每一列疊成上下兩行 */
+    tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    th, td { display: block; width: auto; padding: 0; border: 0; }
+    th { font-size: .92rem; margin-bottom: 2px; }
+  }
+  details.more { margin: 0 0 18px; }
+  details.more summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 8px;
+                         color: var(--accent); font-weight: 600; list-style: none; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "＋"; }
+  details.more[open] summary::before { content: "－"; }
+
+  .pager { display: flex; gap: 10px; margin-top: 40px; }
+  .pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px;
+             text-decoration: none; color: var(--fg); font-size: .97rem; line-height: 1.35; }
+  .pager a small { display: block; color: var(--muted); font-size: .78rem; }
+  .pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pager a.next small { color: rgba(255,255,255,.85); }
+  .pager a.off { visibility: hidden; }
+
+  .tnote { margin-top: 28px; color: var(--muted); font-size: .88rem; }
+  footer .rev { margin: 12px 0 0; font-size: .85rem; }
+  body.zh .rev-x, body:not(.zh) .rev-zh { display: none; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  @media print { #bar, #menu, .pager, .cta { display: none !important; } body { padding: 0; }
+                 section.page { display: block; } body main { margin: 0 auto; } }
+
+  .mut { color:var(--muted); font-size:.92em; }
+  a.dl { display:block; text-align:center; background:var(--accent); color:var(--on-accent); text-decoration:none; font-weight:700; font-size:1.15rem; border-radius:12px; padding:16px; margin:14px 0 6px; }
+  a.dl.alt { background:#fff; color:var(--accent); border:2px solid var(--accent); font-size:1rem; padding:12px; }
+  h3 { font-size:1.02rem; margin:1.1em 0 .2em; }
+  .hero figure img { max-height:62vh; width:auto; max-width:100%; margin:0 auto; display:block; }   /* 手機截圖很高:不要佔滿整個畫面 */
+  .use3 img { max-height:70vh; width:auto; max-width:100%; margin:0 auto; display:block; }
+
+  .steps { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:22px; margin-top:12px; } .steps.wide { grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); }
+  .step { margin:0; position:relative; } .step img { width:100%; height:auto; border:2px solid #222; border-radius:16px; display:block; }
+  .step .n { position:absolute; top:-12px; left:-10px; width:46px; height:46px; border-radius:50%; background:#222; color:#fff; font-weight:800; font-size:1.45rem; display:flex; align-items:center; justify-content:center; }
+  .step figcaption { margin-top:8px; font-weight:600; }
+  @media (max-width:600px) { .steps.wide { grid-template-columns:1fr; } }
+  @media print { section.page { break-before:page; } .step { break-inside:avoid; } }
+</style></head>
+<body class="zh" data-site="說明書（平板版（直放））">
+<div id="bar"><div class="in"><button type="button" aria-label="頁面清單">&#9776;</button><a class="where" href="#home">說明書（平板版（直放））</a><div class="count"></div></div><div id="prog"><i></i></div></div>
+<div id="menu"><div class="sheet"></div></div>
+<main><h1 id="title">VoiceBank 溝通　說明書 <span class="nb">（平板版（直放））</span></h1>
+<div id="page-zh">
+<section class="page" id="home" data-title="說明書首頁" data-sub="../|← 回到 VoiceBank 溝通網站首頁;index.html|說明書：手機版;tablet.html|說明書：平板版（橫放）">
+<p class="lead">一步一張圖，<b style="color:#d62828">紅框</b>是下一步要按的地方。</p>
+<p>這是<b>平板版（直放）</b>的說明書。其他版本：<a href="index.html">手機版</a>、<a href="tablet.html">平板版（橫放）</a>。想印出來：用瀏覽器的「列印」，會一次印出全部的步驟。</p>
+<p class="mut">圖裡的名字（王小明、阿福）都是例子，你的畫面會有你自己的名字和句子。按錯了不用怕：每個畫面都有「取消」或「返回」，刪除這類重要的事都會問兩次。每個畫面最上面的「📍」寫著你現在在哪裡（例如「📍 設定 › 按鍵和畫面」）。</p>
+<div class="cta"><a class="btn" href="#start">從第一次打開開始看</a><a class="btn ghost" href="../">回到網站首頁</a></div>
+<h2>想看哪一段？</h2><div class="go" id="go"></div></section>
+<section class="page" id="start" data-group="開始用" data-title="第一次打開（開箱）" data-blurb="第一次打開要先做完「開箱」：認識你、錄 10 句話教學生、考一考，大約 15 分鐘，可以請旁邊的人幫忙按。"><h2>第一次打開（開箱）</h2><p class="mut">第一次打開要先做完「開箱」：認識你、錄 10 句話教學生、考一考，大約 15 分鐘，可以請旁邊的人幫忙按。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/start-1-welcome.png" loading="lazy" alt="按「開始」。在別台用過、也把資料存出來了，按「把資料拿回來」。"><figcaption>按「開始」。在別台用過、也把資料存出來了，按「把資料拿回來」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/start-2-name.png" loading="lazy" alt="寫你的名字（可以請人幫忙打字），按「好了」。"><figcaption>寫你的名字（可以請人幫忙打字），按「好了」。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/start-3-nick.png" loading="lazy" alt="寫別人怎麼叫你（已經先幫你填好），按「好了」。"><figcaption>寫別人怎麼叫你（已經先幫你填好），按「好了」。</figcaption></figure><figure class="step"><div class="n">4</div><img src="img/tabp/start-4-sex.png" loading="lazy" alt="選性別，用來先幫你選男聲或女聲。不想說可以按「不想說」或「略過」。"><figcaption>選性別，用來先幫你選男聲或女聲。不想說可以按「不想說」或「略過」。</figcaption></figure><figure class="step"><div class="n">5</div><img src="img/tabp/start-5-voice.png" loading="lazy" alt="App 會用這個聲音說「你好，我是小明」。按「女聲」「男聲」聽聽看，選好按「下一步」。"><figcaption>App 會用這個聲音說「你好，我是小明」。按「女聲」「男聲」聽聽看，選好按「下一步」。</figcaption></figure><figure class="step"><div class="n">6</div><img src="img/tabp/start-6-bot.png" loading="lazy" alt="幫你的學生取名字（例如「阿福」），按「一起開始吧」。之後叫它的名字，它就會開始聽。"><figcaption>幫你的學生取名字（例如「阿福」），按「一起開始吧」。之後叫它的名字，它就會開始聽。</figcaption></figure><figure class="step"><div class="n">7</div><img src="img/tabp/start-7-pick.png" loading="lazy" alt="第一課要教學生的 10 句，已經先選好。不常說的按一下拿掉；想加自己的話按「自己打一句」。選好按「就這 10 句」。"><figcaption>第一課要教學生的 10 句，已經先選好。不常說的按一下拿掉；想加自己的話按「自己打一句」。選好按「就這 10 句」。</figcaption></figure><figure class="step"><div class="n">8</div><img src="img/tabp/start-8-tips.png" loading="lazy" alt="看一下錄音的小提醒：平板放在面前、電視關掉、用平常的方式說。按「開始上課」。"><figcaption>看一下錄音的小提醒：平板放在面前、電視關掉、用平常的方式說。按「開始上課」。</figcaption></figure><figure class="step"><div class="n">9</div><img src="img/tabp/start-9-mic.png" loading="lazy" alt="先檢查收音（大約 6 秒）：安靜 2 秒，再念畫面上的句子。按「開始檢查」。"><figcaption>先檢查收音（大約 6 秒）：安靜 2 秒，再念畫面上的句子。按「開始檢查」。</figcaption></figure><figure class="step"><div class="n">10</div><img src="img/tabp/start-10-say.png" loading="lazy" alt="畫面出現一句話。可以先按「先聽一次」，再按「開始錄」，用平常的方式念出來。"><figcaption>畫面出現一句話。可以先按「先聽一次」，再按「開始錄」，用平常的方式念出來。</figcaption></figure><figure class="step"><div class="n">11</div><img src="img/tabp/start-11-ok.png" loading="lazy" alt="App 放給你聽剛才錄的。字都對就按「對，存起來」，會自己接著下一句；念錯按「不對，重念」。"><figcaption>App 放給你聽剛才錄的。字都對就按「對，存起來」，會自己接著下一句；念錯按「不對，重念」。</figcaption></figure><figure class="step"><div class="n">12</div><img src="img/tabp/start-12-round1.png" loading="lazy" alt="10 句都錄完，學生會說它聽對幾句。第一次聽錯很正常。按「好」回答幾個關於你的問題。"><figcaption>10 句都錄完，學生會說它聽對幾句。第一次聽錯很正常。按「好」回答幾個關於你的問題。</figcaption></figure><figure class="step"><div class="n">13</div><img src="img/tabp/start-13-about.png" loading="lazy" alt="用按的回答：哪一年生、出生地、住哪裡、喜歡做什麼。不想回答可以按「略過」。"><figcaption>用按的回答：哪一年生、出生地、住哪裡、喜歡做什麼。不想回答可以按「略過」。</figcaption></figure><figure class="step"><div class="n">14</div><img src="img/tabp/start-14-intro.png" loading="lazy" alt="自我介紹做好了，以後在「介紹我自己」按一下就能說。按「小試身手」考考學生。"><figcaption>自我介紹做好了，以後在「介紹我自己」按一下就能說。按「小試身手」考考學生。</figcaption></figure><figure class="step"><div class="n">15</div><img src="img/tabp/start-15-warm.png" loading="lazy" alt="從畫面上的句子挑一句，按「說話」說出來。"><figcaption>從畫面上的句子挑一句，按「說話」說出來。</figcaption></figure><figure class="step"><div class="n">16</div><img src="img/tabp/start-16-right.png" loading="lazy" alt="學生說出它聽到的。對就按「對！」，不對按「不對」。考完按「好了」。"><figcaption>學生說出它聽到的。對就按「對！」，不對按「不對」。考完按「好了」。</figcaption></figure><figure class="step"><div class="n">17</div><img src="img/tabp/start-17-second.png" loading="lazy" alt="按「第二次上課」，把同樣的句子再錄一次，學生會記得更牢。"><figcaption>按「第二次上課」，把同樣的句子再錄一次，學生會記得更牢。</figcaption></figure><figure class="step"><div class="n">18</div><img src="img/tabp/start-18-round2.png" loading="lazy" alt="第二次錄完，學生會跟上次比較。按「看我複習」，學生會用你的錄音練習。"><figcaption>第二次錄完，學生會跟上次比較。按「看我複習」，學生會用你的錄音練習。</figcaption></figure><figure class="step"><div class="n">19</div><img src="img/tabp/start-19-study.png" loading="lazy" alt="複習好了，按「開始考試」。"><figcaption>複習好了，按「開始考試」。</figcaption></figure><figure class="step"><div class="n">20</div><img src="img/tabp/start-20-exam.png" loading="lazy" alt="跟小試身手一樣：挑一句、按「說話」說出來，再按「對！」或「不對」。"><figcaption>跟小試身手一樣：挑一句、按「說話」說出來，再按「對！」或「不對」。</figcaption></figure><figure class="step"><div class="n">21</div><img src="img/tabp/start-21-done.png" loading="lazy" alt="考完開箱就完成了！之後學生會提醒你教口令、上新的課，可以先按「休息一下」。"><figcaption>考完開箱就完成了！之後學生會提醒你教口令、上新的課，可以先按「休息一下」。</figcaption></figure><figure class="step"><div class="n">22</div><img src="img/tabp/start-22-board.png" loading="lazy" alt="開箱完成，進到「溝通」，可以開始用了。"><figcaption>開箱完成，進到「溝通」，可以開始用了。</figcaption></figure></div><p class="mut">開箱要做完才能開始用。中途離開也沒關係，下次打開會從上次停的地方接著做。開箱的時候，「叫人」一直都按得到。</p></section>
+<section class="page" id="talk" data-title="說一句話" data-blurb="說，選，說出來。「說話」在最下面，手最好按。"><h2>說一句話</h2><p class="mut">說，選，說出來。「說話」在最下面，手最好按。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/talk-1-press.png" loading="lazy" alt="在「溝通」按最下面的「說話」，照平常的方式說一句。"><figcaption>在「溝通」按最下面的「說話」，照平常的方式說一句。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/talk-2-pick.png" loading="lazy" alt="選你想說的那一句。都不是，按「都不是，選字」（請看「聽錯了怎麼改」）。"><figcaption>選你想說的那一句。都不是，按「都不是，選字」（請看「聽錯了怎麼改」）。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/talk-3-said.png" loading="lazy" alt="App 大聲說出來，也用大字給對方看。按「好了」。"><figcaption>App 大聲說出來，也用大字給對方看。按「好了」。</figcaption></figure><figure class="step"><div class="n">4</div><img src="img/tabp/talk-4-typebtn.png" loading="lazy" alt="不想說的時候，按「打字」。"><figcaption>不想說的時候，按「打字」。</figcaption></figure><figure class="step"><div class="n">5</div><img src="img/tabp/talk-5-type.png" loading="lazy" alt="打好按「說出來」。下面會出現相近的句子，按一下就換成那句。"><figcaption>打好按「說出來」。下面會出現相近的句子，按一下就換成那句。</figcaption></figure></div><p class="mut">說話很大聲也沒關係，App 一樣會聽。每個畫面最上面的「📍」標出你現在在哪裡，例如「📍 溝通 › 你想說的是？」。</p></section>
+<section class="page" id="fix" data-title="聽錯了怎麼改" data-blurb="App 猜的句子都不對時，可以一個字一個字改，改好再教學生，下次就聽得懂。"><h2>聽錯了怎麼改</h2><p class="mut">App 猜的句子都不對時，可以一個字一個字改，改好再教學生，下次就聽得懂。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/fix-1-none.png" loading="lazy" alt="說完話，列出來的句子都不是你要說的：按「都不是，選字」。也可以按「再說一次」重說。"><figcaption>說完話，列出來的句子都不是你要說的：按「都不是，選字」。也可以按「再說一次」重說。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/fix-2-words.png" loading="lazy" alt="每一排是一個字，深綠色是 App 現在選的字。按旁邊別的字就換掉；黃色的是 App 不太確定的字。要的字不在上面，按那一排的「更多」。"><figcaption>每一排是一個字，深綠色是 App 現在選的字。按旁邊別的字就換掉；黃色的是 App 不太確定的字。要的字不在上面，按那一排的「更多」。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/fix-3-more.png" loading="lazy" alt="從相近的字裡挑一個，或在下面打字（可以打好幾個字），按「用打的字」。這個字不要，按「不要這個字」。"><figcaption>從相近的字裡挑一個，或在下面打字（可以打好幾個字），按「用打的字」。這個字不要，按「不要這個字」。</figcaption></figure><figure class="step"><div class="n">4</div><img src="img/tabp/fix-4-plus.png" loading="lazy" alt="少了字：按最下面的「＋ 加字」。"><figcaption>少了字：按最下面的「＋ 加字」。</figcaption></figure><figure class="step"><div class="n">5</div><img src="img/tabp/fix-5-where.png" loading="lazy" alt="選要加在哪裡（＿ 是要加字的地方）。"><figcaption>選要加在哪裡（＿ 是要加字的地方）。</figcaption></figure><figure class="step"><div class="n">6</div><img src="img/tabp/fix-6-what.png" loading="lazy" alt="選 App 建議的字，或自己打，按「加這個」。"><figcaption>選 App 建議的字，或自己打，按「加這個」。</figcaption></figure><figure class="step"><div class="n">7</div><img src="img/tabp/fix-7-made.png" loading="lazy" alt="下面的大按鈕一直是改好的句子。改好了就按它，App 會說出來。"><figcaption>下面的大按鈕一直是改好的句子。改好了就按它，App 會說出來。</figcaption></figure><figure class="step"><div class="n">8</div><img src="img/tabp/fix-8-said.png" loading="lazy" alt="App 會請你教它：按「聽剛才說的」，聽一下你剛才的錄音。"><figcaption>App 會請你教它：按「聽剛才說的」，聽一下你剛才的錄音。</figcaption></figure><figure class="step"><div class="n">9</div><img src="img/tabp/fix-9-teach.png" loading="lazy" alt="錄音裡說的就是這句，按「對，教學生」，學生就學起來了；錄得不好就按「不要學」。"><figcaption>錄音裡說的就是這句，按「對，教學生」，學生就學起來了；錄得不好就按「不要學」。</figcaption></figure></div><p class="mut">改字的時候，App 會照你改的字，重新猜前後比較通順的字，所以常常只要改一個字，其他字就跟著變對。</p></section>
+<section class="page" id="shop" data-group="例子" data-title="去買東西" data-blurb="不用說話，按句子就好。"><h2>去買東西</h2><p class="mut">不用說話，按句子就好。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/shop-1-group.png" loading="lazy" alt="按中間的分類名字（左右的 ◀ ▶ 是換下一組）。"><figcaption>按中間的分類名字（左右的 ◀ ▶ 是換下一組）。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/shop-2-pick.png" loading="lazy" alt="選「買東西」。"><figcaption>選「買東西」。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/shop-3-phrase.png" loading="lazy" alt="按「這樣多少」。"><figcaption>按「這樣多少」。</figcaption></figure><figure class="step"><div class="n">4</div><img src="img/tabp/shop-4-said.png" loading="lazy" alt="說出來了，拿給店員看。"><figcaption>說出來了，拿給店員看。</figcaption></figure></div><p class="mut">結帳時店員常問的（載具、發票、袋子、付款方式），在「結帳」這一組。</p></section>
+<section class="page" id="help" data-title="需要幫忙" data-blurb="一按就說。"><h2>需要幫忙</h2><p class="mut">一按就說。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/help-1-call.png" loading="lazy" alt="按「叫人」。"><figcaption>按「叫人」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/help-2-said.png" loading="lazy" alt="App 馬上說「請快來幫我」。"><figcaption>App 馬上說「請快來幫我」。</figcaption></figure></div></section>
+<section class="page" id="add" data-group="讓它更好用" data-title="加自己常說的話" data-blurb="從「更多」進去。"><h2>加自己常說的話</h2><p class="mut">從「更多」進去。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/add-1-more.png" loading="lazy" alt="在「溝通」按「更多」。"><figcaption>在「溝通」按「更多」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/add-2-tile.png" loading="lazy" alt="按「＋ 加句子、改分類」。"><figcaption>按「＋ 加句子、改分類」。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/add-3-type.png" loading="lazy" alt="先選分類，寫一句（可以請旁邊的人幫忙），按「加到…」。"><figcaption>先選分類，寫一句（可以請旁邊的人幫忙），按「加到…」。</figcaption></figure><figure class="step"><div class="n">4</div><img src="img/tabp/add-4-done.png" loading="lazy" alt="加好了。上面的「＋ 新的分類」可以開新的分類。"><figcaption>加好了。上面的「＋ 新的分類」可以開新的分類。</figcaption></figure></div></section>
+<section class="page" id="own" data-title="錄自己的聲音" data-blurb="按住句子 1.5 秒，錄你說這句的聲音。錄好以後，按這句就放你自己的聲音，App 也會拿來學，越來越聽得懂你。"><h2>錄自己的聲音</h2><p class="mut">按住句子 1.5 秒，錄你說這句的聲音。錄好以後，按這句就放你自己的聲音，App 也會拿來學，越來越聽得懂你。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/own-1-hold.png" loading="lazy" alt="在「溝通」按住句子不放，句子會從下往上慢慢變色，滿了就開始（只按一下是說出來）。"><figcaption>在「溝通」<b>按住句子不放</b>，句子會從下往上慢慢變色，滿了就開始（只按一下是說出來）。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/own-2-rec.png" loading="lazy" alt="按「開始錄」，照平常的方式說這句。"><figcaption>按「開始錄」，照平常的方式說這句。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/own-3-ok.png" loading="lazy" alt="聽一次，是這句就按「對，存起來」。不對就按「不對，重念」。"><figcaption>聽一次，是這句就按「對，存起來」。不對就按「不對，重念」。</figcaption></figure><figure class="step"><div class="n">4</div><img src="img/tabp/own-4-play.png" loading="lazy" alt="以後按這句，就放你自己的聲音。下面可以換成「我的合成聲音」或「選的聲音」，選了會記住。"><figcaption>以後按這句，就放你自己的聲音。下面可以換成「我的合成聲音」或「選的聲音」，選了會記住。</figcaption></figure></div><p class="mut">同一句可以錄很多次，放的是最新那一次，以前錄的也都留著拿來學。要按多久才開始錄，可以在「設定 › 按鍵和畫面」改。</p></section>
+<section class="page" id="voice" data-title="我的合成聲音" data-blurb="App 用你錄的句子，學出像你的合成聲音；打字、選字也能用你的聲音說，速度和停頓照一般人的說法，別人比較聽得懂。"><h2>我的合成聲音</h2><p class="mut">App 用你錄的句子，學出像你的合成聲音；打字、選字也能用你的聲音說，速度和停頓照一般人的說法，別人比較聽得懂。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/voice-1-tile.png" loading="lazy" alt="到「設定」，按「說出來的聲音」。"><figcaption>到「設定」，按「說出來的聲音」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/voice-2-learn.png" loading="lazy" alt="錄滿 10 句，App 會提醒你按「學我的聲音」，學的時候可以隨時停下來。這裡會寫學好了沒有。"><figcaption>錄滿 10 句，App 會提醒你按「學我的聲音」，學的時候可以隨時停下來。這裡會寫學好了沒有。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/voice-3-setting.png" loading="lazy" alt="學好以後，在「說話用什麼聲音」選「我的合成聲音」。"><figcaption>學好以後，在「說話用什麼聲音」選「我的合成聲音」。</figcaption></figure><figure class="step"><div class="n">4</div><img src="img/tabp/voice-4-pick.png" loading="lazy" alt="說出來的畫面也可以直接換：我的錄音、我的合成聲音、選的聲音。"><figcaption>說出來的畫面也可以直接換：我的錄音、我的合成聲音、選的聲音。</figcaption></figure></div><p class="mut">之後每多錄 10 句會再提醒一次，錄越多越像。錄音和學出來的聲音都只在這台裝置上，不會傳出去。</p></section>
+<section class="page" id="keys" data-title="按鍵太小、手不方便" data-blurb="按鍵大小、按多久開始錄、防止連按，都可以調。"><h2>按鍵太小、手不方便</h2><p class="mut">按鍵大小、按多久開始錄、防止連按，都可以調。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/keys-1-tile.png" loading="lazy" alt="到「設定」，按「按鍵和畫面」。"><figcaption>到「設定」，按「按鍵和畫面」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/keys-2-size.png" loading="lazy" alt="「按鍵和字的大小」選「大」或「特大」，整個畫面一起放大、重新排好。"><figcaption>「按鍵和字的大小」選「大」或「特大」，整個畫面一起放大、重新排好。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/keys-3-hold.png" loading="lazy" alt="「按住句子錄音」：常不小心開始錄，就按「自己定秒數」設長一點，或按「關」。"><figcaption>「按住句子錄音」：常不小心開始錄，就按「自己定秒數」設長一點，或按「關」。</figcaption></figure><figure class="step"><div class="n">4</div><img src="img/tabp/keys-4-secs.png" loading="lazy" alt="按 − ＋（一次半秒）或直接打秒數，按「好了」。"><figcaption>按 − ＋（一次半秒）或直接打秒數，按「好了」。</figcaption></figure></div><p class="mut">同一頁還有「防止連按」（手會抖、常按到兩下）和「往上往下的按鈕」：超過一個畫面的頁面，右邊會有 ▲ ▼ 大按鈕，不用手指滑。「排列溝通的按鍵」可以把句子移到你好按的位置。</p></section>
+<section class="page" id="me" data-title="介紹我自己" data-blurb="寫一次，之後一按就說。"><h2>介紹我自己</h2><p class="mut">寫一次，之後一按就說。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/me-1-tile.png" loading="lazy" alt="到「設定」，按「我和阿福」（阿福是學生的名字，你的會不一樣）。"><figcaption>到「設定」，按「我和阿福」（阿福是學生的名字，你的會不一樣）。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/me-2-intro.png" loading="lazy" alt="先按「我的資料」寫名字、住哪裡、興趣、LINE ID…；之後按「介紹我自己」。"><figcaption>先按「我的資料」寫名字、住哪裡、興趣、LINE ID…；之後按「介紹我自己」。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/me-3-said.png" loading="lazy" alt="一次說完，LINE ID 和 email 寫在下面給對方看。"><figcaption>一次說完，LINE ID 和 email 寫在下面給對方看。</figcaption></figure></div></section>
+<section class="page" id="lesson" data-title="教學生聽懂你" data-blurb="每天幾句，越來越懂你。"><h2>教學生聽懂你</h2><p class="mut">每天幾句，越來越懂你。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/lesson-1-student.png" loading="lazy" alt="到「阿福」（學生）那一頁，按綠色的按鈕，照畫面念或聽。"><figcaption>到「阿福」（學生）那一頁，按綠色的按鈕，照畫面念或聽。</figcaption></figure></div><p class="mut">小考、大考可以看學生學得怎麼樣；「學習紀錄」看每天學了多少。</p></section>
+<section class="page" id="backup" data-title="存到雲端" data-blurb="備份、換手機、好幾台一起用。請家人幫忙做一次。"><h2>存到雲端</h2><p class="mut">備份、換手機、好幾台一起用。請家人幫忙做一次。　<b style="color:#d62828">紅框</b>是要按的地方。</p><div class="steps"><figure class="step"><div class="n">1</div><img src="img/tabp/backup-1-settings.png" loading="lazy" alt="到「設定 › 資料和雲端」，按「把資料存出去」。"><figcaption>到「設定 › 資料和雲端」，按「把資料存出去」。</figcaption></figure><figure class="step"><div class="n">2</div><img src="img/tabp/backup-2-cloud.png" loading="lazy" alt="按「選雲端」，選 Google 雲端硬碟，存一個檔。"><figcaption>按「選雲端」，選 Google 雲端硬碟，存一個檔。</figcaption></figure><figure class="step"><div class="n">3</div><img src="img/tabp/backup-3-code.png" loading="lazy" alt="把同步碼抄在紙上收好，按「抄好了」。別台要用同一個檔和這組碼。"><figcaption>把同步碼抄在紙上收好，按「抄好了」。別台要用同一個檔和這組碼。</figcaption></figure></div></section>
+</div>
+<footer><div class="fcols" id="fnav"></div><span id="ftext"><a href="../">VoiceBank 溝通 網站首頁</a> · <a href="index.html">說明書：手機版</a> · <a href="tablet.html">說明書：平板版（橫放）</a> · 國科會補助研究計畫 · 國立臺北大學通訊工程學系 SMSPL 實驗室</span><p class="rev">© 2026 國立臺北大學 通訊工程學系 SMSPL 實驗室。保留一切權利（All rights reserved）。<br>本網站與「VoiceBank 溝通」App 之介面設計、文字、圖片、程式及模型均受著作權法保護。未經本實驗室書面授權，任何人不得重製、改作、散布、公開傳輸，或用於商業目的、開發相同或類似之產品。</p></footer>
+</main><script src="../site.js"></script></body></html>

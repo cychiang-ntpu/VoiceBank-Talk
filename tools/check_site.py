@@ -18,9 +18,9 @@ with sync_playwright() as p:
     for w, h in ((390, 844), (1280, 900)):
         g = b.new_page(viewport={"width": w, "height": h}); errs = []; g.on("pageerror", lambda e: errs.append(str(e)))
         base = {}
-        for doc in ("", "manual/", "manual/tablet.html"):
+        for doc in ("", "manual/", "manual/tablet.html", "manual/tablet-portrait.html"):
             g.goto(U + doc); g.wait_for_timeout(400); base[doc] = g.evaluate(STATE)
-        for doc in ("", "manual/", "manual/tablet.html"):
+        for doc in ("", "manual/", "manual/tablet.html", "manual/tablet-portrait.html"):
             g.goto(U + doc); g.wait_for_timeout(300)
             pages = g.evaluate("[...document.querySelectorAll('section.page')].map(s => s.id)")
             for pid in pages:
@@ -65,7 +65,7 @@ with sync_playwright() as p:
         print(w, "clicked", sum(1 for k in seen if k[0] == w), "errors", errs[:3])
         # 外部連結:列出來
     ext = set()
-    for doc in ("", "manual/", "manual/tablet.html"):
+    for doc in ("", "manual/", "manual/tablet.html", "manual/tablet-portrait.html"):
         g.goto(U + doc); ext |= set(g.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => /^(https?:|mailto:)/.test(h))"))
     b.close()
 print("外部連結:", sorted(ext))
