@@ -1,1 +1,1 @@
-{"version": "0.20.1", "code": 48, "url": "https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/download/v0.20.1/voicebank-talk-0.20.1-arm64.apk", "notes": "「用語言模型順句子」改成一開始就打開，辨識出來的句子比較通順；不想要可以在設定關掉。"}
+{"version": "0.21.0", "code": 49, "url": "https://github.com/cychiang-ntpu/VoiceBank-Talk/releases/download/v0.21.0/voicebank-talk-0.21.0-arm64.apk", "notes": "學聲音看得到進度、可以在背後學；學之前先去掉雜音；聲音和說話的節奏分開選；可以換外觀。"}
